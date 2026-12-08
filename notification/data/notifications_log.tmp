@@ -1,0 +1,3066 @@
+[
+  {
+    "order_id": "1a930447-ff43-48e1-b787-95d050824499",
+    "email": "cliente-log@example.com",
+    "status": "SENT",
+    "processed_at": "2026-10-27T20:23:59.253324+00:00"
+  },
+  {
+    "order_id": "4da1665b-adae-4eda-a6d2-435cf377ec0f",
+    "email": "cliente2@example.com",
+    "status": "SENT",
+    "processed_at": "2026-10-27T20:26:28.425160+00:00"
+  },
+  {
+    "order_id": "3d14f289-6514-4e7a-9a6e-1a90b14acee1",
+    "email": "cliente3@example.com",
+    "status": "SENT",
+    "processed_at": "2026-10-28T10:01:09.941225+00:00"
+  },
+  {
+    "order_id": "8cdb53ba-c75e-44ae-b402-ca8d1d0e1007",
+    "email": "cliente4@example.com",
+    "status": "SENT",
+    "processed_at": "2026-10-28T10:07:21.756266+00:00"
+  },
+  {
+    "order_id": "c4521cf3-6a15-415e-b520-8cc1ccc42322",
+    "email": "cliente6@example.com",
+    "status": "SENT",
+    "processed_at": "2026-10-28T10:07:44.840030+00:00"
+  },
+  {
+    "order_id": "a0064161-5377-4883-bd2b-6bef86cc0865",
+    "email": "cliente6@example.com",
+    "status": "SENT",
+    "processed_at": "2026-10-28T10:11:07.860022+00:00"
+  },
+  {
+    "order_id": "8b9bf4ef-7e7c-438d-9ab1-9a49173bde2e",
+    "email": "cliente6@example.com",
+    "status": "SENT",
+    "processed_at": "2026-10-28T10:11:09.146922+00:00"
+  },
+  {
+    "order_id": "c06b1a00-73e4-438b-adc2-0cfefae77d57",
+    "email": "cliente6@example.com",
+    "status": "SENT",
+    "processed_at": "2026-10-28T10:11:18.445399+00:00"
+  },
+  {
+    "order_id": "65f33001-900c-4230-95b8-6eb91cb4820f",
+    "email": "cliente6@example.com",
+    "status": "SENT",
+    "processed_at": "2026-10-28T10:11:39.774373+00:00"
+  },
+  {
+    "order_id": "15dace16-9903-45fd-be6e-902b09b1c9a8",
+    "email": "cliente6@example.com",
+    "status": "SENT",
+    "processed_at": "2026-10-28T10:13:35.691324+00:00"
+  },
+  {
+    "order_id": "1a1155b6-7d1e-4678-ae7e-8ac079b156c6",
+    "email": "cliente6@example.com",
+    "status": "SENT",
+    "processed_at": "2026-10-28T10:13:45.226087+00:00"
+  },
+  {
+    "order_id": "c1557288-0f7c-4554-bee6-eba3bb0f2185",
+    "email": "cliente6@example.com",
+    "status": "SENT",
+    "processed_at": "2026-10-28T10:13:49.254476+00:00"
+  },
+  {
+    "order_id": "f88fb9ca-bba5-4b3a-9a5f-6c839c0af2c1",
+    "email": "cliente6@example.com",
+    "status": "SENT",
+    "processed_at": "2026-10-28T10:13:55.183596+00:00"
+  },
+  {
+    "order_id": "3648d7e7-bd5c-4de8-971c-1764eac4154d",
+    "email": "cliente6@example.com",
+    "status": "SENT",
+    "processed_at": "2026-10-28T10:13:58.060328+00:00"
+  },
+  {
+    "order_id": "9e6804b7-d5ad-4ace-a0d7-26502d55cce8",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-03T12:33:49.950592+00:00"
+  },
+  {
+    "order_id": "2a82066e-ef53-43b0-85d7-b6aa0e02cd2a",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-03T12:33:50.072760+00:00"
+  },
+  {
+    "order_id": "6cec1ee3-c87b-48e7-a8ad-355ea49b3059",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-03T12:33:50.198704+00:00"
+  },
+  {
+    "order_id": "aa8fd8e4-a15f-45b8-8ec0-b2502340ef96",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-03T12:33:50.347953+00:00"
+  },
+  {
+    "order_id": "495de9f0-bfe4-40bd-8d5d-adf450066c02",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-03T12:33:50.513869+00:00"
+  },
+  {
+    "order_id": "c283e788-ad7d-44ac-a410-c4e58b15b879",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-03T12:33:50.645658+00:00"
+  },
+  {
+    "order_id": "1b45d004-6732-45dc-808b-655ee42a9a65",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-03T12:33:50.811473+00:00"
+  },
+  {
+    "order_id": "dd5e7b30-6c49-424b-8a4b-4b03c41db855",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-03T12:33:50.940457+00:00"
+  },
+  {
+    "order_id": "b0282a24-a9bc-46f8-9a3d-44823457a07d",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:16.738382+00:00"
+  },
+  {
+    "order_id": "01191d50-ef14-4b17-b15b-261c72e1c385",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:17.784131+00:00"
+  },
+  {
+    "order_id": "273fd9a8-4b87-4a6f-b151-b138bc165d07",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:18.849693+00:00"
+  },
+  {
+    "order_id": "6b24034e-a6dd-4d5e-af7b-0449e21df191",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:19.897970+00:00"
+  },
+  {
+    "order_id": "e30bf2a2-1247-4533-89b1-c7cfe2e5dc2f",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:20.955958+00:00"
+  },
+  {
+    "order_id": "3378bc2b-3a95-4a9e-b424-d48c8bd60bb5",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:22.009342+00:00"
+  },
+  {
+    "order_id": "cec5865f-7783-4cab-a65e-9c5bff533121",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:23.061004+00:00"
+  },
+  {
+    "order_id": "932fe817-4e04-4eac-887d-24ec31ecc34a",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:24.106010+00:00"
+  },
+  {
+    "order_id": "171f3792-b8ec-452e-824d-dd6b08ecff53",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:25.166833+00:00"
+  },
+  {
+    "order_id": "1b55ef5a-5cf6-474f-91ca-cd58eb6f242c",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:26.211313+00:00"
+  },
+  {
+    "order_id": "57ef1c05-01e8-4665-b1b8-d80068cdc35a",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:27.261052+00:00"
+  },
+  {
+    "order_id": "7585027d-71b7-495f-a0ed-b8a66d588990",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:28.319948+00:00"
+  },
+  {
+    "order_id": "22c29e8f-3e12-42f3-a587-b7351b824afe",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:29.358288+00:00"
+  },
+  {
+    "order_id": "349c34b5-8467-4c7c-848c-78112218908d",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:30.426623+00:00"
+  },
+  {
+    "order_id": "ebe57299-c16c-4f4f-b009-2ab8745a7ba0",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:31.474567+00:00"
+  },
+  {
+    "order_id": "aa76c10e-ac4a-474d-b35b-3b3537e9b42a",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:32.533648+00:00"
+  },
+  {
+    "order_id": "5308eb17-3648-4eb9-a10a-7bbcb52d98d7",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:33.598624+00:00"
+  },
+  {
+    "order_id": "65e3d4c4-59e8-4a6f-9201-4a7705c147b5",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:34.638759+00:00"
+  },
+  {
+    "order_id": "71f9724c-127b-48f0-ab5e-4afcf1c4194b",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:35.692292+00:00"
+  },
+  {
+    "order_id": "133724f6-99eb-4129-b3b1-e73c3bb91a6a",
+    "email": "demo@example.com",
+    "status": "SENT",
+    "processed_at": "2026-11-22T16:01:36.734611+00:00"
+  },
+  {
+    "order_id": "2ac00987-aef0-47a0-98d5-2bfa82b56c21",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-24T17:37:02.562856+00:00"
+  },
+  {
+    "order_id": "2b376544-1fab-4c85-b0ab-94e56000e72b",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-24T17:37:02.693324+00:00"
+  },
+  {
+    "order_id": "5c2d4fef-c9ca-4560-a78a-37bfe7652390",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-24T17:37:02.808137+00:00"
+  },
+  {
+    "order_id": "4cfdb5e3-024b-4a48-81e8-210a1db4587c",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-24T17:37:02.925875+00:00"
+  },
+  {
+    "order_id": "6f6cff4d-e824-4e78-8732-20db33c41829",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-24T17:39:21.465026+00:00"
+  },
+  {
+    "order_id": "a638296b-1632-4deb-8684-5ef34b51dfbf",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-24T17:39:21.581940+00:00"
+  },
+  {
+    "order_id": "04e9348f-e126-4ad9-8e9d-ba4498005dc2",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-24T17:39:21.700189+00:00"
+  },
+  {
+    "order_id": "7e29fd73-db65-409e-8d28-a6ded8c0f5e0",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-24T17:39:21.821876+00:00"
+  },
+  {
+    "order_id": "53eec9e0-e7a5-4632-a645-744f8fd64e8f",
+    "email": "a@b.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-24T17:39:21.948081+00:00"
+  },
+  {
+    "order_id": "7c90c719-aa2a-4042-99a3-2bf6f67581c0",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:14.715619+00:00"
+  },
+  {
+    "order_id": "b23c971f-6871-487b-8f5b-accae2a710f4",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:14.844470+00:00"
+  },
+  {
+    "order_id": "4b62f0ee-15ad-4176-9591-8001fc0f4e77",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:14.969636+00:00"
+  },
+  {
+    "order_id": "79a632e3-e285-4f04-b3eb-4a397543fc65",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:15.094606+00:00"
+  },
+  {
+    "order_id": "d256ef0a-f7b1-4e10-81ed-744952588e0b",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:15.228765+00:00"
+  },
+  {
+    "order_id": "68617131-8977-46a3-b049-86714173e9e8",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:15.381331+00:00"
+  },
+  {
+    "order_id": "f0da8f24-750c-4652-b4b9-ae6c4eeee8d1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:15.519848+00:00"
+  },
+  {
+    "order_id": "29120099-bbbd-4fb2-a656-e46bfdc3d0ef",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:15.657028+00:00"
+  },
+  {
+    "order_id": "d66163b6-ee04-41a1-94a9-68c5faa2be7d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:15.789748+00:00"
+  },
+  {
+    "order_id": "83d46284-0000-4d70-8257-37c302bc27be",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:15.934939+00:00"
+  },
+  {
+    "order_id": "44ea9c01-e059-44bb-af96-a99716cdb837",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:16.072708+00:00"
+  },
+  {
+    "order_id": "ddfc44c7-f747-4f90-9dd4-8eea46996621",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:16.208187+00:00"
+  },
+  {
+    "order_id": "6f84e2a7-a28f-4238-b89d-e0e0d760b138",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:16.330800+00:00"
+  },
+  {
+    "order_id": "9421f031-cd33-44bd-ba50-b073779fb733",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:16.453969+00:00"
+  },
+  {
+    "order_id": "9d625aa7-359f-448b-b494-9dc55de35131",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:16.573996+00:00"
+  },
+  {
+    "order_id": "bec3458e-96cf-4c16-a1ea-a3cc8d5f4d8b",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:16.697118+00:00"
+  },
+  {
+    "order_id": "a161270b-db8b-4ee8-a1ad-eb3669cf8ea5",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:16.815521+00:00"
+  },
+  {
+    "order_id": "092daca6-afc0-4c02-965f-1587b823bfe4",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:16.934058+00:00"
+  },
+  {
+    "order_id": "de3f94d5-c7fe-4fa2-a89e-a02953f21f84",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:17.058827+00:00"
+  },
+  {
+    "order_id": "154f19b9-ee1b-477e-b034-5eba7873539c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:17.186959+00:00"
+  },
+  {
+    "order_id": "e19ea948-7e1d-4e05-9f1a-8cda750852bc",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:17.310606+00:00"
+  },
+  {
+    "order_id": "40eb96f0-0c14-42d6-8c21-bc00010f744b",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:17.435364+00:00"
+  },
+  {
+    "order_id": "849e416b-9865-4f30-b5d6-627d6dd1784c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:17.555083+00:00"
+  },
+  {
+    "order_id": "5c7845d9-1876-464f-912a-c8619943bccb",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:17.676360+00:00"
+  },
+  {
+    "order_id": "b30a0e42-b5ef-40c0-8b24-7555ba4e2f6a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:17.794073+00:00"
+  },
+  {
+    "order_id": "5c83dd97-2cfa-4beb-ae90-56064b0e4e4e",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:17.915129+00:00"
+  },
+  {
+    "order_id": "d27989c3-d994-4016-84e3-2ed01a42dcfd",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:18.045121+00:00"
+  },
+  {
+    "order_id": "79845afe-4dfd-4da7-b481-e0473ebb385b",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:18.180803+00:00"
+  },
+  {
+    "order_id": "bd9bdc22-3c4c-4897-a7dd-5cded13eccca",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:18.307758+00:00"
+  },
+  {
+    "order_id": "db82fffc-9b95-4d5c-ab84-b8b713f67401",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:18.431489+00:00"
+  },
+  {
+    "order_id": "9fb20da3-6c93-47bc-bf45-c646cc4232d6",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:18.553628+00:00"
+  },
+  {
+    "order_id": "06d33553-7e1e-49a2-8d2e-6f3e58cbdde9",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:18.676514+00:00"
+  },
+  {
+    "order_id": "8d7152c8-25cd-453a-8aaf-79a823cb4bb9",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:18.798977+00:00"
+  },
+  {
+    "order_id": "9bab4683-6fe2-4352-bd32-448a17df7cb1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:18.921026+00:00"
+  },
+  {
+    "order_id": "a4343000-9288-4cb9-b6aa-15cf7a7168d1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:19.040125+00:00"
+  },
+  {
+    "order_id": "6f21b55f-0175-46e8-a34c-2730aee33285",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:19.157057+00:00"
+  },
+  {
+    "order_id": "e87c4fb4-4f23-435a-a52e-a92965298ea2",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:19.276085+00:00"
+  },
+  {
+    "order_id": "eba65c6a-9690-43a5-82c6-14db4834bb52",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:19.399283+00:00"
+  },
+  {
+    "order_id": "0b56ae45-23c0-4699-afaa-2ef5f341457f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:19.520487+00:00"
+  },
+  {
+    "order_id": "b83a6edd-1da7-4b3d-ad94-323a94f50783",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:19.647595+00:00"
+  },
+  {
+    "order_id": "787fc28c-43c8-446d-a561-f2c0b1503585",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:19.781974+00:00"
+  },
+  {
+    "order_id": "8e5a118a-8188-4ee3-ae1a-6d8d20cb73c1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:19.900370+00:00"
+  },
+  {
+    "order_id": "dcfaa6c7-0484-45fa-bec8-d444cebc6c09",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:20.020378+00:00"
+  },
+  {
+    "order_id": "9af612ae-7a9a-4a7c-9fd9-150e57b2f19d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:20.144313+00:00"
+  },
+  {
+    "order_id": "37fe567a-fd55-4e9f-905c-872c90a741d7",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:20.270277+00:00"
+  },
+  {
+    "order_id": "4a07d512-3f20-48d4-b67a-aa67eb60c8e0",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:20.390505+00:00"
+  },
+  {
+    "order_id": "1e10ce40-7bd6-4c83-a31f-4db0ef83fc19",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:20.511548+00:00"
+  },
+  {
+    "order_id": "6dec040a-2a9f-4cb4-805e-4abd2b435cb1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:20.633952+00:00"
+  },
+  {
+    "order_id": "cb38aa14-1c08-4a4a-acf5-1eb0836bac2c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:20.753191+00:00"
+  },
+  {
+    "order_id": "08b599ad-7e4e-4985-b9bc-386a11ab2b1d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:20.878448+00:00"
+  },
+  {
+    "order_id": "c031e3b0-e5b3-4fef-b03f-e34b67154442",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:21.002572+00:00"
+  },
+  {
+    "order_id": "9e93ad17-01ab-4b71-b89f-bb812663a0b8",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:21.131770+00:00"
+  },
+  {
+    "order_id": "510797f4-1c05-44b6-8911-4d3fc960c2b7",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:21.255558+00:00"
+  },
+  {
+    "order_id": "7fc5aafd-5289-451e-b2c2-0b5cfbebe3f4",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:21.374748+00:00"
+  },
+  {
+    "order_id": "dac369cb-78b9-4989-aea6-68bf1515af11",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:21.494768+00:00"
+  },
+  {
+    "order_id": "0fe019ea-3337-49d5-9cc3-9285b3fd07ce",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:21.616073+00:00"
+  },
+  {
+    "order_id": "15e1e1f9-ac86-4af3-9314-58323a060a93",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:21.737009+00:00"
+  },
+  {
+    "order_id": "c25743fc-e222-4e33-93e7-e899f8875235",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:21.868901+00:00"
+  },
+  {
+    "order_id": "f64ff911-df10-4a8d-90e5-79b5733e2685",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:21.987711+00:00"
+  },
+  {
+    "order_id": "0083bcbe-e770-480a-aa05-4bc22cf5766f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:22.108358+00:00"
+  },
+  {
+    "order_id": "c43aa50c-76a9-4a5a-9d20-ff024d4cb7d9",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:22.234799+00:00"
+  },
+  {
+    "order_id": "78ad6bb2-24a4-4e77-b709-80af034cf883",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:22.358004+00:00"
+  },
+  {
+    "order_id": "55c3f130-2f61-428b-83e1-1a79c1ec30dd",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:22.480079+00:00"
+  },
+  {
+    "order_id": "04c3b1a1-9362-4e04-a8ac-77034bfba619",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:22.599228+00:00"
+  },
+  {
+    "order_id": "49b1e280-dfc1-4996-881f-51e2a2535b87",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:22.717392+00:00"
+  },
+  {
+    "order_id": "38177cb7-bf6c-4160-b6d9-0fc85da2a362",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:22.835979+00:00"
+  },
+  {
+    "order_id": "fd22fccd-8e76-4d56-9b97-e7234e9e67e9",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:22.954210+00:00"
+  },
+  {
+    "order_id": "d414d12a-61d1-4d26-a081-da8631af6f4c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:23.072197+00:00"
+  },
+  {
+    "order_id": "5cfbffee-12c9-4740-ba42-c3e6d711ed27",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:23.193302+00:00"
+  },
+  {
+    "order_id": "966b8892-7433-47ff-840f-1a0892d7816f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:23.313432+00:00"
+  },
+  {
+    "order_id": "a1d9b1c6-3412-4a27-baa4-10ab5b8e4ede",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:23.434461+00:00"
+  },
+  {
+    "order_id": "85c99676-f534-4a7b-ad2e-37c4f343cc78",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:23.552893+00:00"
+  },
+  {
+    "order_id": "880093dc-59a9-461b-9744-97989d1846e7",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:23.670596+00:00"
+  },
+  {
+    "order_id": "cfd4c6ae-ec98-4951-9375-9334272ba0cb",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:23.790264+00:00"
+  },
+  {
+    "order_id": "7be10f10-4048-410b-8c7c-26d9f6cf3405",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:23.911866+00:00"
+  },
+  {
+    "order_id": "f5d33cfa-eacf-47a2-bd9e-5d834087d9c3",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:24.033166+00:00"
+  },
+  {
+    "order_id": "8f448a4a-9996-4b60-ab70-19462731faf3",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:24.153585+00:00"
+  },
+  {
+    "order_id": "7078c62c-a304-4b94-baee-a83f4d025231",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:24.273955+00:00"
+  },
+  {
+    "order_id": "f6478472-95be-4e51-9153-c693258ab19b",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:24.393996+00:00"
+  },
+  {
+    "order_id": "d47e79d9-29de-42ee-98b8-5fb1d299b051",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:24.513194+00:00"
+  },
+  {
+    "order_id": "d4b81048-b670-4cff-9b59-5b54ff038849",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:24.634447+00:00"
+  },
+  {
+    "order_id": "c7872320-784a-4d5a-ae08-4a91ea42dc98",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:24.755572+00:00"
+  },
+  {
+    "order_id": "35436c25-2825-467a-bc9f-abbe526e9373",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:24.873367+00:00"
+  },
+  {
+    "order_id": "cd676114-8fd3-4562-b277-4f8d37daa5d2",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:24.992723+00:00"
+  },
+  {
+    "order_id": "c1d02741-38b0-43a6-ad6c-e9f571de0b16",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:25.111319+00:00"
+  },
+  {
+    "order_id": "6c81b039-fd1f-4091-ab28-ab77117465f0",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:25.231181+00:00"
+  },
+  {
+    "order_id": "1edcbe47-b154-4e7e-9763-4f07948c473c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:25.351512+00:00"
+  },
+  {
+    "order_id": "666334cd-3595-495a-b2dd-e5447077f9e3",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:25.468186+00:00"
+  },
+  {
+    "order_id": "77d79f71-0fc7-418d-9889-1018a182a9fb",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:25.585495+00:00"
+  },
+  {
+    "order_id": "374a887b-4544-4f26-b9ee-1fe455da36f8",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:25.709107+00:00"
+  },
+  {
+    "order_id": "c7351f2b-3993-4c6d-b0e9-7a8671708666",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:25.838426+00:00"
+  },
+  {
+    "order_id": "8e24bc1b-600a-4ab4-91b4-9d6e34969daa",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:25.963657+00:00"
+  },
+  {
+    "order_id": "06397d2e-8240-4250-93f8-c335b1895e94",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:26.084468+00:00"
+  },
+  {
+    "order_id": "d99d8986-c906-4a5e-8fa8-a6358fdd31c4",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:26.204897+00:00"
+  },
+  {
+    "order_id": "9f8d3357-9d54-41bf-82de-38f1717489a3",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:26.327554+00:00"
+  },
+  {
+    "order_id": "18dd549c-f75e-4601-8a5f-7eada745c15c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:26.448784+00:00"
+  },
+  {
+    "order_id": "dcf481d4-ebac-4ec4-b95a-2f7a9c5c5397",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:26.569840+00:00"
+  },
+  {
+    "order_id": "0e0518bb-852e-4b8a-8753-417589fb3eba",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:26.690940+00:00"
+  },
+  {
+    "order_id": "fc43c588-983f-479e-a653-5c0c8603fd53",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:26.812430+00:00"
+  },
+  {
+    "order_id": "677bef71-fc39-47d9-ab0d-e68c487f399a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:26.936542+00:00"
+  },
+  {
+    "order_id": "5e9b201d-a9aa-4ca0-aaa8-4ec757ebe6f7",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:27.057038+00:00"
+  },
+  {
+    "order_id": "8c4bc83b-5b1e-4577-bd04-f22eb4911ddc",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:27.177623+00:00"
+  },
+  {
+    "order_id": "85887aa7-4d27-47ff-9285-8acbc19fffc3",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:27.301094+00:00"
+  },
+  {
+    "order_id": "fc6897f7-3f5a-4fdd-9412-a6880e07f41d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:27.419948+00:00"
+  },
+  {
+    "order_id": "16923f79-268a-4314-b882-c2f523a0b285",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:27.539520+00:00"
+  },
+  {
+    "order_id": "7880a535-925e-43cf-8f25-d0efa10a31d0",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:27.660389+00:00"
+  },
+  {
+    "order_id": "28bb30eb-baa3-498c-9a87-3449f69d7553",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:27.780794+00:00"
+  },
+  {
+    "order_id": "9150d29b-200a-4601-ac16-4b3c9b879feb",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:27.903200+00:00"
+  },
+  {
+    "order_id": "675e112b-bb49-4390-a394-e13880697fb0",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:28.031464+00:00"
+  },
+  {
+    "order_id": "4701fa4a-6f78-42ac-bef4-a9e0fe2ad2ea",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:28.156444+00:00"
+  },
+  {
+    "order_id": "a6087859-bb5c-48e6-ace6-8ee6abdd493a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:28.285958+00:00"
+  },
+  {
+    "order_id": "aa6b85f3-b93d-4c51-97b2-dcd15399b268",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:28.408098+00:00"
+  },
+  {
+    "order_id": "554c2c2c-4f6e-407b-8af1-b5881843b4fa",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:28.532782+00:00"
+  },
+  {
+    "order_id": "d8b58d9e-0281-4cc2-bcc3-f6402db76173",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:28.652824+00:00"
+  },
+  {
+    "order_id": "e04fba68-27d5-48ab-957d-fbfaa641cae9",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:28.812233+00:00"
+  },
+  {
+    "order_id": "ea73d8db-b6f6-4437-b3ba-8fd846fdaf04",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:28.932910+00:00"
+  },
+  {
+    "order_id": "5420594f-7fe5-4715-9ed4-bb82dc81b964",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:29.051036+00:00"
+  },
+  {
+    "order_id": "46c0f2ca-c1d4-4449-97fb-d04a10981eed",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:29.171539+00:00"
+  },
+  {
+    "order_id": "1551995d-f89a-42ba-8e97-31208588c896",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:29.292075+00:00"
+  },
+  {
+    "order_id": "85072824-075e-4414-9737-5cf819a92280",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:29.411027+00:00"
+  },
+  {
+    "order_id": "230279dc-46b9-400c-828f-3118bb02ee67",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:29.532048+00:00"
+  },
+  {
+    "order_id": "b9e41863-d566-4301-9c64-a686c66f987c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:29.649903+00:00"
+  },
+  {
+    "order_id": "2b7c6402-5311-422e-8ea7-6fb2dd2efc9d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:29.769963+00:00"
+  },
+  {
+    "order_id": "b024d3bd-18f6-4469-b195-b90de98324fd",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:29.890600+00:00"
+  },
+  {
+    "order_id": "a27e78b6-638d-428e-b02c-a955a0892b5c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:30.008780+00:00"
+  },
+  {
+    "order_id": "b02fdb10-f082-4bdb-9134-777995b8da7f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:30.130522+00:00"
+  },
+  {
+    "order_id": "2b3048ac-6677-4171-bd7f-6d84880372cd",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:30.255800+00:00"
+  },
+  {
+    "order_id": "2428b05b-2cfd-40d6-a894-04ccfbe2039c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:30.377265+00:00"
+  },
+  {
+    "order_id": "6a73f908-9f93-47b0-9719-21154f8d6c47",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:30.498298+00:00"
+  },
+  {
+    "order_id": "64bfc804-8ee8-4a32-b6ff-7663eb559511",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:30.620117+00:00"
+  },
+  {
+    "order_id": "765b37c3-2656-443a-bddd-72acef8de06d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:30.742445+00:00"
+  },
+  {
+    "order_id": "e252cbfc-b1a1-4d21-9c9d-a7c81a3680fe",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:30.863678+00:00"
+  },
+  {
+    "order_id": "e220615f-4051-4791-bb67-73069fd4ebcc",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:30.985170+00:00"
+  },
+  {
+    "order_id": "6e605ec6-f5c4-441c-b0a6-087c94d2f18e",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:31.104328+00:00"
+  },
+  {
+    "order_id": "4be25b79-36ef-43be-9ad5-79fc56e58f56",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:31.230622+00:00"
+  },
+  {
+    "order_id": "b3d0b924-54cf-4afa-823b-cbabca906baa",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:31.349841+00:00"
+  },
+  {
+    "order_id": "1688a9c3-4297-43f8-a61d-ce344fd21062",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:31.469919+00:00"
+  },
+  {
+    "order_id": "51c3caba-e033-4f90-a577-dee40abdc87c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:31.591315+00:00"
+  },
+  {
+    "order_id": "74a1cc15-35c9-4083-9d0b-ea6fb892338f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:31.711123+00:00"
+  },
+  {
+    "order_id": "b921921b-72ab-4020-8e79-80c1a293ffb7",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:31.835612+00:00"
+  },
+  {
+    "order_id": "503c4c15-bc47-4e4e-baa7-8ab4bced112a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:31.961312+00:00"
+  },
+  {
+    "order_id": "634cd09b-f7aa-4402-974f-8ac8a0eb9501",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:32.083738+00:00"
+  },
+  {
+    "order_id": "d63d1fdd-804b-42e2-b1df-a55e0399cbe6",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:32.208508+00:00"
+  },
+  {
+    "order_id": "e84b809e-2b6c-45a4-82f9-b3643dbb9aa7",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:32.332162+00:00"
+  },
+  {
+    "order_id": "d5671d14-23d9-4a1a-adb1-5b6a72a83e5e",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:32.451800+00:00"
+  },
+  {
+    "order_id": "9c19cbc5-41cd-4ffc-8c8c-3b8ab0ae207e",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:32.579916+00:00"
+  },
+  {
+    "order_id": "3cdb1677-55a8-402a-8d1a-2435def82035",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:32.701555+00:00"
+  },
+  {
+    "order_id": "c2886991-ec1f-4396-9cc7-16e624609635",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:32.824371+00:00"
+  },
+  {
+    "order_id": "01f15e90-59c3-44e7-8d9c-9d9b0d73182c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:32.949213+00:00"
+  },
+  {
+    "order_id": "9aa0683e-dfbc-423f-993e-df373646102c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:33.072415+00:00"
+  },
+  {
+    "order_id": "0bf99300-53f3-48e2-b39c-beccae4059ce",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:33.197799+00:00"
+  },
+  {
+    "order_id": "aecf8578-f7ea-4069-9552-8be7ef8cc533",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:33.319211+00:00"
+  },
+  {
+    "order_id": "1dfeb71d-bb70-4fa9-8f21-aea7a99a6ef3",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:33.440050+00:00"
+  },
+  {
+    "order_id": "c9adb308-873a-44a9-b2d2-12dee2ab2d80",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:33.559779+00:00"
+  },
+  {
+    "order_id": "b1150061-659e-4bce-b905-d2f0a3239dbf",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:33.680008+00:00"
+  },
+  {
+    "order_id": "1fd9efc2-4284-434f-8019-ced9fcb608ee",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:33.800522+00:00"
+  },
+  {
+    "order_id": "e6d84c33-86d0-4553-bf1b-424bf0d11110",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:33.922789+00:00"
+  },
+  {
+    "order_id": "5a2bf615-da6d-4232-959e-a094cc3e68c2",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:34.042344+00:00"
+  },
+  {
+    "order_id": "3003e359-b41c-456d-9d40-d3fe8bf19cd1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:34.166819+00:00"
+  },
+  {
+    "order_id": "00021304-5152-4dee-b67e-0cf3ebc23e17",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:34.287951+00:00"
+  },
+  {
+    "order_id": "fc16c48f-bacd-4aff-a99b-4e0dd04eb279",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:34.411826+00:00"
+  },
+  {
+    "order_id": "9c2e2e89-ff42-4648-b7da-e452a323db2e",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:34.532143+00:00"
+  },
+  {
+    "order_id": "e7e0ead6-8eb6-42cd-a8cd-a6964cc33c34",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:34.651873+00:00"
+  },
+  {
+    "order_id": "6ce2de45-7ece-44e2-8577-783b8f973a33",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:34.774200+00:00"
+  },
+  {
+    "order_id": "77f1a636-dc98-43af-8236-911c3164f112",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:34.895166+00:00"
+  },
+  {
+    "order_id": "c88b2178-fd1e-4dc7-8624-f06448d54a5c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:35.015266+00:00"
+  },
+  {
+    "order_id": "bb13a6bc-c712-4398-a044-bc324fa7852d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:35.137486+00:00"
+  },
+  {
+    "order_id": "4ff262e6-eb17-4a3c-b00b-0e5070e9b54f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:35.256840+00:00"
+  },
+  {
+    "order_id": "561ff02f-5cce-4683-824d-edd6de2abee1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:35.376031+00:00"
+  },
+  {
+    "order_id": "07c6cdcf-d623-4b51-956e-0e6372d50fd1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:35.496367+00:00"
+  },
+  {
+    "order_id": "44e7d776-6b1a-4ede-887e-07a10b6a32f1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:35.617402+00:00"
+  },
+  {
+    "order_id": "41816600-99af-4aab-9fba-3a09d39213d5",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:35.747961+00:00"
+  },
+  {
+    "order_id": "74cfc2e8-750d-499d-b8fb-238985519be4",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:35.884003+00:00"
+  },
+  {
+    "order_id": "5f0de999-6e46-492c-87c0-5fd52ad53f3e",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:36.014276+00:00"
+  },
+  {
+    "order_id": "6c144553-cb9b-4b23-bedd-aa482541e555",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:36.140711+00:00"
+  },
+  {
+    "order_id": "6e054be9-ee9e-453e-949e-404adcc3b779",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:36.270483+00:00"
+  },
+  {
+    "order_id": "a5495026-97b3-4192-af42-e4d5d53f090a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:36.404012+00:00"
+  },
+  {
+    "order_id": "c8fee474-0fd9-4284-b369-b942d332b773",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:36.532017+00:00"
+  },
+  {
+    "order_id": "10466749-b273-4189-90ae-d52db1ad51c3",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:36.659006+00:00"
+  },
+  {
+    "order_id": "54baa60f-98d4-4091-883e-bdac4ff9f880",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:36.783397+00:00"
+  },
+  {
+    "order_id": "f76ad09c-5ee2-4d99-a982-ad8f17c58564",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:36.906797+00:00"
+  },
+  {
+    "order_id": "88ff6e63-0374-48da-ba4f-4f8ef066d8c5",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:37.033693+00:00"
+  },
+  {
+    "order_id": "c970dee8-1597-4056-9511-d1063904f571",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:37.161518+00:00"
+  },
+  {
+    "order_id": "7efd0cc6-6632-4f0a-8757-83c163e095ce",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:37.284583+00:00"
+  },
+  {
+    "order_id": "a00b8f75-674c-47e1-bfa9-ed73ea554751",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:37.403823+00:00"
+  },
+  {
+    "order_id": "d57ef4f2-9850-419d-a547-9252c44dbb7b",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:37.525721+00:00"
+  },
+  {
+    "order_id": "17db54c9-4594-4f0e-87bf-71d831f0c9c1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:37.646576+00:00"
+  },
+  {
+    "order_id": "26e6d09b-92a1-4025-9cdd-47ccd66f9519",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:37.770585+00:00"
+  },
+  {
+    "order_id": "5df64ca2-7c94-4f10-ab00-81bb98ad96f7",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:37.892966+00:00"
+  },
+  {
+    "order_id": "4bc6838a-6b8d-44c4-8312-2ba3adc34fdb",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:38.028505+00:00"
+  },
+  {
+    "order_id": "3d1ecb47-2a5c-495c-8627-c2246fbb1d35",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:38.156867+00:00"
+  },
+  {
+    "order_id": "4938c3c8-0cff-40b8-b754-a82dce65b3d1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:38.283400+00:00"
+  },
+  {
+    "order_id": "61192ae5-4671-4cb4-8af2-d6a3b03de359",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:38.406160+00:00"
+  },
+  {
+    "order_id": "37f65c2f-662c-4e76-9686-95cc24d915b3",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:38.530915+00:00"
+  },
+  {
+    "order_id": "3c8a034f-4236-4fd5-b3cd-853abcceeccd",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:38.654651+00:00"
+  },
+  {
+    "order_id": "eca39d63-8852-4695-8ee6-b9f74bbf6b28",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:38.774607+00:00"
+  },
+  {
+    "order_id": "67fb7cd8-07a1-499d-a192-eeb45af0c194",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:38.896183+00:00"
+  },
+  {
+    "order_id": "53cf50e5-7a3a-47a0-a868-cd917e4715ab",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:39.017632+00:00"
+  },
+  {
+    "order_id": "5f901578-3b00-4c2f-bce1-2ef5a1dc2d72",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:39.143176+00:00"
+  },
+  {
+    "order_id": "2ed2b66d-9901-44b4-b3f5-110c6bfdbba9",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:39.266671+00:00"
+  },
+  {
+    "order_id": "a8bf48ad-7af3-4ac7-a7fe-ddc551eedd5e",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:39.387430+00:00"
+  },
+  {
+    "order_id": "1e787101-e84a-44fe-8cfc-c3578e28a8fa",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:39.507426+00:00"
+  },
+  {
+    "order_id": "0eb8a98d-c17b-4727-97ae-f9f2e4d1f2ae",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:39.630033+00:00"
+  },
+  {
+    "order_id": "c63df55b-15d6-46bb-b769-df65a591f926",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:39.751837+00:00"
+  },
+  {
+    "order_id": "897c1b3d-c767-451a-815f-175abc312491",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:39.872528+00:00"
+  },
+  {
+    "order_id": "c0b521af-a328-4683-9c9e-882852776e42",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:39.994144+00:00"
+  },
+  {
+    "order_id": "b2b0b064-7d83-4c47-aca2-f302a38d7830",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:40.120592+00:00"
+  },
+  {
+    "order_id": "18448e02-e413-4111-8b7b-c53c3028608d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:40.242705+00:00"
+  },
+  {
+    "order_id": "bd48df7e-edc9-423e-ac29-56edf485401f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:40.369149+00:00"
+  },
+  {
+    "order_id": "583b12fb-70c9-473d-a145-6d797609a9b6",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:40.491764+00:00"
+  },
+  {
+    "order_id": "c3a898f2-788d-4c7e-a50b-332ffb87b671",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:40.613075+00:00"
+  },
+  {
+    "order_id": "898a640a-83ef-42d7-81eb-1ff3d0881cf4",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:40.734256+00:00"
+  },
+  {
+    "order_id": "7eac9086-ce29-446e-8da7-862a9eae8954",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:40.860305+00:00"
+  },
+  {
+    "order_id": "93958a4c-f82b-472b-a640-52977eb6ac6d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:40.985427+00:00"
+  },
+  {
+    "order_id": "393f33a3-0325-44b8-9d1a-111f6e87e66e",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:41.113674+00:00"
+  },
+  {
+    "order_id": "ce8682c2-13f2-469b-9b08-ac299361f9f0",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:41.239226+00:00"
+  },
+  {
+    "order_id": "47fc9f9f-aa09-4b40-9ce0-9bb4a3a95293",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:41.363430+00:00"
+  },
+  {
+    "order_id": "b59ee7cf-410c-4876-af33-63037140fbca",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:41.486709+00:00"
+  },
+  {
+    "order_id": "c45402f1-b967-4478-91ba-6efe07a7979d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:41.606073+00:00"
+  },
+  {
+    "order_id": "b2e91f83-3ee7-4015-adf9-44476ee1f724",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:41.729019+00:00"
+  },
+  {
+    "order_id": "79f3c188-e6c5-49d1-be73-319c4bca88e3",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:41.853811+00:00"
+  },
+  {
+    "order_id": "0b117ea3-d834-48d4-8689-5b9cde323a82",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:41.974482+00:00"
+  },
+  {
+    "order_id": "bc280e98-e36e-4b92-ade8-70fe91013eaa",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:42.098523+00:00"
+  },
+  {
+    "order_id": "4e25bf39-378b-4e4c-b67f-576de91fb115",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:42.222842+00:00"
+  },
+  {
+    "order_id": "b9e2312b-7738-42ff-ac3b-11743d5825da",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:42.344919+00:00"
+  },
+  {
+    "order_id": "e6478e1a-d9a8-435c-8643-355933108841",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:42.464443+00:00"
+  },
+  {
+    "order_id": "59606b30-3966-4fb9-802f-4947e3820ecc",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:42.589432+00:00"
+  },
+  {
+    "order_id": "634c7cf7-582c-4742-9031-5a0ec5a91f11",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:42.708265+00:00"
+  },
+  {
+    "order_id": "71a8f66f-8125-4414-b42d-1cb7c454d80e",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:42.834517+00:00"
+  },
+  {
+    "order_id": "bf29b54d-ec9a-4068-866d-0f62e8bb7cd8",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:42.963466+00:00"
+  },
+  {
+    "order_id": "5847769b-4ed3-4e08-8584-9224cf6d8138",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:43.089307+00:00"
+  },
+  {
+    "order_id": "0cf5a00d-e00f-4113-b41d-596fde7f42d0",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:43.214360+00:00"
+  },
+  {
+    "order_id": "dbcd4f5d-8aa0-4156-8da6-89e2317267aa",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:43.339070+00:00"
+  },
+  {
+    "order_id": "869e8f7b-a123-4f4f-9007-346536814c8f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:43.462056+00:00"
+  },
+  {
+    "order_id": "7c95ca7b-2a00-45d8-99f0-fe8e9d3e9ec2",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:43.580992+00:00"
+  },
+  {
+    "order_id": "2969db2d-7da1-4396-9eca-43f203acd703",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:43.704206+00:00"
+  },
+  {
+    "order_id": "a26af669-23cf-44bb-9be6-d6dfc91d517f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:43.831722+00:00"
+  },
+  {
+    "order_id": "9e3d6865-5c79-406f-a963-fea2441e2f64",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:43.955527+00:00"
+  },
+  {
+    "order_id": "f144c3e5-66d2-49b7-a9d6-9aa14b9db4a4",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:44.079086+00:00"
+  },
+  {
+    "order_id": "d5f3c566-d135-48ba-8946-f7eeead09167",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:44.205742+00:00"
+  },
+  {
+    "order_id": "d9c280ec-fe9e-41a0-923a-21041ac5ac5c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:44.330185+00:00"
+  },
+  {
+    "order_id": "cea5c2cb-2290-4de7-bfaa-243cc3ee2da4",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:44.460049+00:00"
+  },
+  {
+    "order_id": "fcdc79a3-b359-4c03-858e-cd6bcd138325",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:44.581294+00:00"
+  },
+  {
+    "order_id": "bf20a887-ca44-4c0b-ac96-c4effec37a8d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:44.703585+00:00"
+  },
+  {
+    "order_id": "a9c570a5-dae0-4085-b9bf-e525ee2bf705",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:44.825985+00:00"
+  },
+  {
+    "order_id": "8d9869be-afb8-4a97-9f2f-0a59c37f4f3c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:44.951501+00:00"
+  },
+  {
+    "order_id": "ac0cdf5c-b6a7-4f40-9a3b-c0d5f071e2f0",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:45.074270+00:00"
+  },
+  {
+    "order_id": "992138b3-f53f-4edd-86e0-c91479d89303",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:45.196518+00:00"
+  },
+  {
+    "order_id": "3cc721bb-a8bf-4ba3-aff1-821bd67a893c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:45.319357+00:00"
+  },
+  {
+    "order_id": "05bbc712-3b5b-4827-9963-69cfe0a4b242",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:45.442692+00:00"
+  },
+  {
+    "order_id": "4ac06fec-4a08-4669-8dd3-ee7afbc6b5ad",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:45.563890+00:00"
+  },
+  {
+    "order_id": "5ecef922-8cd8-46a8-880d-b383d49ccfd7",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:45.687984+00:00"
+  },
+  {
+    "order_id": "11f1fcfd-ad9a-4a1a-ad02-3b9f0571fc4a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:45.826182+00:00"
+  },
+  {
+    "order_id": "69205399-858c-4761-94f3-a539cf9d843d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:45.964707+00:00"
+  },
+  {
+    "order_id": "0f56a592-c9db-453f-9309-c74d2538484f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:46.086523+00:00"
+  },
+  {
+    "order_id": "585feaad-9dbc-4ec6-aa8d-685bc2ee8fa5",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:46.209665+00:00"
+  },
+  {
+    "order_id": "b4b65d98-fda2-4ab1-b0dc-5be621ffb0ec",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:46.336045+00:00"
+  },
+  {
+    "order_id": "26a7e012-b6bf-41d1-986c-d0a94d4c33d6",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:46.458391+00:00"
+  },
+  {
+    "order_id": "3c0e53a2-1e87-46d6-a954-e300658be012",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:46.580662+00:00"
+  },
+  {
+    "order_id": "dc269235-80ac-4948-b83f-a471e5561490",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:46.706362+00:00"
+  },
+  {
+    "order_id": "ea59f0d4-0d60-4ebb-97ca-bb73bf0f020f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:46.829705+00:00"
+  },
+  {
+    "order_id": "535b5f68-7038-4515-9642-ce96dbb91a75",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:46.954803+00:00"
+  },
+  {
+    "order_id": "5e926151-8537-411f-867d-580e91a1ddfd",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:47.077066+00:00"
+  },
+  {
+    "order_id": "fd3cf717-9e1c-42c1-8f5c-92db77b6eac9",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:47.202369+00:00"
+  },
+  {
+    "order_id": "a0215379-c9bf-4a64-9377-037c039584a6",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:47.326016+00:00"
+  },
+  {
+    "order_id": "7869a7d5-b9ac-42fd-823e-4450c9a6bd71",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:47.454485+00:00"
+  },
+  {
+    "order_id": "9076f44d-1dc5-4a96-823c-ec84275acc5e",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:47.580598+00:00"
+  },
+  {
+    "order_id": "1da38090-3d81-402b-8a85-5c26e8e6e652",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:47.705144+00:00"
+  },
+  {
+    "order_id": "c9597370-2b0e-4460-b69c-8e09a000f29e",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:47.827774+00:00"
+  },
+  {
+    "order_id": "96b5b442-b256-4b6e-bb8d-8d64bd742d4e",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:47.954364+00:00"
+  },
+  {
+    "order_id": "01a22124-15f4-4fbd-9f41-815312447442",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:48.084312+00:00"
+  },
+  {
+    "order_id": "460fb075-966b-4cd8-a2d1-04384ef51a60",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:48.214012+00:00"
+  },
+  {
+    "order_id": "ed9d1511-a509-44a5-849a-8a2c09216cc7",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:48.340347+00:00"
+  },
+  {
+    "order_id": "278d5b27-fbad-4f38-80bf-90340b9f1062",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:48.468488+00:00"
+  },
+  {
+    "order_id": "4079f9d4-f02e-41be-9d57-37cbab526bbe",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:48.596272+00:00"
+  },
+  {
+    "order_id": "e4df8edd-92f0-449a-b56b-b48120d5ec8a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:48.720514+00:00"
+  },
+  {
+    "order_id": "869d7241-85c5-4e0d-bcc6-5421ac6d95b6",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:48.843179+00:00"
+  },
+  {
+    "order_id": "ba8d7c08-e9dc-409e-b235-61774745b81b",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:48.966202+00:00"
+  },
+  {
+    "order_id": "39f3b1eb-f756-4e0b-8d2f-c267303b228f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:49.088893+00:00"
+  },
+  {
+    "order_id": "bee13d34-2f6b-401c-99fa-7b407bda77e5",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:49.214193+00:00"
+  },
+  {
+    "order_id": "917f54e9-3844-435e-b1c4-99b163bd5154",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:49.338495+00:00"
+  },
+  {
+    "order_id": "760d8aac-bed3-4bd6-87d0-6389d9658619",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:49.463992+00:00"
+  },
+  {
+    "order_id": "c8546c45-d5a0-4052-ba72-10e617f29c57",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:49.587991+00:00"
+  },
+  {
+    "order_id": "b9506220-c996-4462-9eaa-22eb4e177684",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:49.712488+00:00"
+  },
+  {
+    "order_id": "716caf4b-15eb-4866-adc6-444684a13662",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:49.858040+00:00"
+  },
+  {
+    "order_id": "9e5d67fa-34c0-42dd-b824-ba5e6ce430b1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:49.980665+00:00"
+  },
+  {
+    "order_id": "707f7f95-8f90-4a8f-babc-24c04ff6f29c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:50.102598+00:00"
+  },
+  {
+    "order_id": "ac64bc8d-8cbf-4d19-849d-f6260c9443ae",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:50.234858+00:00"
+  },
+  {
+    "order_id": "18648e11-507e-4981-bac5-21139bdc0a55",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:50.364755+00:00"
+  },
+  {
+    "order_id": "a33c2745-6826-4edf-8856-b4c7edc369d8",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:50.494370+00:00"
+  },
+  {
+    "order_id": "01f05c30-74ba-4026-942f-66c66da458df",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:50.621474+00:00"
+  },
+  {
+    "order_id": "3bdc8e63-5ea3-4009-8b28-8a940dd2bc14",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:50.745866+00:00"
+  },
+  {
+    "order_id": "ce95f998-dcb0-4554-85bb-6f1e19edc778",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:50.871301+00:00"
+  },
+  {
+    "order_id": "e799a8cc-0da7-4649-8d9f-35643b6e0e87",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:50.994424+00:00"
+  },
+  {
+    "order_id": "aba086d6-4ed2-4a9a-8a3a-476af84c47c3",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:51.116829+00:00"
+  },
+  {
+    "order_id": "aea6612b-8e1b-47d0-97f1-d81508e635f9",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:51.243018+00:00"
+  },
+  {
+    "order_id": "8f24fb0a-c7af-45e8-ba0c-8a31ac1c05f7",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:51.364237+00:00"
+  },
+  {
+    "order_id": "8cce6cf0-2e7b-4e4a-91a3-78b3c08de35b",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:51.485982+00:00"
+  },
+  {
+    "order_id": "606086ec-42da-4f13-930c-64db1bf6844a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:51.608668+00:00"
+  },
+  {
+    "order_id": "8e8730ee-2cb2-4c49-a0ae-faca8cfef8c1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:51.735104+00:00"
+  },
+  {
+    "order_id": "7d4c3ea7-0567-42fd-94be-22f4c46eec8a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:51.858852+00:00"
+  },
+  {
+    "order_id": "b6f5eb40-8e5a-4773-bbe4-e8dd8e846e60",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:51.981909+00:00"
+  },
+  {
+    "order_id": "f7ac9fdb-1c4c-4a3c-ac1d-a5a6e5a971c5",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:52.103880+00:00"
+  },
+  {
+    "order_id": "924d22ef-0a15-410f-a188-1245a217f1e6",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:52.232037+00:00"
+  },
+  {
+    "order_id": "9a9fc0e2-9869-47f3-823d-9e90edfad49a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:52.353988+00:00"
+  },
+  {
+    "order_id": "4379cf69-65ef-419a-bae3-eb4944cca31e",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:52.478154+00:00"
+  },
+  {
+    "order_id": "1ecb4a7e-86e3-46bd-9058-b4c1b152efde",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:52.601455+00:00"
+  },
+  {
+    "order_id": "e5471cf9-b95d-4e6d-9410-82bb6bce299c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:52.723886+00:00"
+  },
+  {
+    "order_id": "d52a9a5d-434a-46f3-812e-7840fcf8f2d2",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:52.851191+00:00"
+  },
+  {
+    "order_id": "fac59eb6-9eed-4317-80f9-0f986eae3839",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:52.983476+00:00"
+  },
+  {
+    "order_id": "bc8b694c-ae4b-48af-9005-8b3d16fd8642",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:53.108094+00:00"
+  },
+  {
+    "order_id": "83e984ad-6f77-4a63-8710-22925f5835d3",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:53.236931+00:00"
+  },
+  {
+    "order_id": "39f7e0de-1d86-41ee-933a-85636c9a2fbd",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:53.364275+00:00"
+  },
+  {
+    "order_id": "6541ba59-711a-4018-a3c3-30673c42d0d3",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:53.489630+00:00"
+  },
+  {
+    "order_id": "e4a490b1-b7a9-4eb5-a61d-7855a3dc321f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:53.618076+00:00"
+  },
+  {
+    "order_id": "3cc61813-0b47-4966-b55b-8b11ae3b95bb",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:53.741159+00:00"
+  },
+  {
+    "order_id": "5e8e0eea-bad2-461d-a746-b023b29f21a7",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:53.864907+00:00"
+  },
+  {
+    "order_id": "01b1197e-836c-4948-bc49-52b36222a5b3",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:53.989102+00:00"
+  },
+  {
+    "order_id": "5abf21e8-9cb3-4c26-b837-07e7770ae9ff",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:54.117729+00:00"
+  },
+  {
+    "order_id": "bbd632db-fb94-4d27-92fb-29db8297e582",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:54.243356+00:00"
+  },
+  {
+    "order_id": "a0eafe13-382a-4fe9-9144-975ce6d70f4d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:54.368211+00:00"
+  },
+  {
+    "order_id": "3afb9903-6d6f-49c9-83d4-4a42b712ad19",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:54.494358+00:00"
+  },
+  {
+    "order_id": "674064d1-2ba3-4670-86b9-828458455b9a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:54.618795+00:00"
+  },
+  {
+    "order_id": "3c8cb2d1-b20a-4915-869b-c22cfcb24ac8",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:54.744526+00:00"
+  },
+  {
+    "order_id": "0c74d9ed-120c-4b1d-8e8b-07f56c670a42",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:54.870123+00:00"
+  },
+  {
+    "order_id": "f71ab6dd-0355-4b5e-856b-a94504d0f290",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:54.997294+00:00"
+  },
+  {
+    "order_id": "7aec6f7e-1731-42b8-a0d9-bfc04e98b734",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:55.129447+00:00"
+  },
+  {
+    "order_id": "10b1eecc-0227-4a0d-ae42-ccce317b489f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:55.261034+00:00"
+  },
+  {
+    "order_id": "d91d08a2-822d-4ab6-afab-a3743c614a5b",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:55.391171+00:00"
+  },
+  {
+    "order_id": "149b5585-3b2b-4098-af17-545f1e3dae1c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:55.521534+00:00"
+  },
+  {
+    "order_id": "8ee22e2d-8932-4f5f-9e82-e614574d33ee",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:55.652653+00:00"
+  },
+  {
+    "order_id": "4bfd0b08-bca1-4dde-9237-4f1d368c9739",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:55.789942+00:00"
+  },
+  {
+    "order_id": "034f5d6f-8b66-40b4-8100-a1bcfab262d1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:55.931804+00:00"
+  },
+  {
+    "order_id": "9bd72758-ca26-4523-938f-d8887efe0bfd",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:56.067157+00:00"
+  },
+  {
+    "order_id": "114c73dc-2de8-4c6f-bef6-68fab9428f6d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:56.204765+00:00"
+  },
+  {
+    "order_id": "4d15d230-ee1c-406d-ac3a-d4f0eda7435a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:56.334790+00:00"
+  },
+  {
+    "order_id": "952e9431-ce1d-4e65-8943-6ec0095df797",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:56.462739+00:00"
+  },
+  {
+    "order_id": "43ca7b3e-881c-45d8-9410-398efdafad46",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:56.594541+00:00"
+  },
+  {
+    "order_id": "8d8134ab-6605-432d-9a01-1b4c8b3271a6",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:56.728618+00:00"
+  },
+  {
+    "order_id": "f29a43fa-2f0d-4a72-80b5-f239cdb53cd4",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:56.858004+00:00"
+  },
+  {
+    "order_id": "853dd2eb-bc79-427e-8b95-c7a4e83bbcb4",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:56.987080+00:00"
+  },
+  {
+    "order_id": "f8cabcca-7923-4596-979c-64d14beeae04",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:57.118931+00:00"
+  },
+  {
+    "order_id": "8134ae5e-da4b-4b0f-9d97-d0e645791ea8",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:57.249005+00:00"
+  },
+  {
+    "order_id": "7cad50a2-0bac-445c-8348-0b0561d02633",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:57.376762+00:00"
+  },
+  {
+    "order_id": "40239516-ba4a-42f1-863c-b08f80bee26c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:57.507303+00:00"
+  },
+  {
+    "order_id": "65983a30-bab2-4f43-93fa-3edfc2104629",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:57.638548+00:00"
+  },
+  {
+    "order_id": "c53c073f-a045-4a97-bd1d-1ac73c57a828",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:57.770849+00:00"
+  },
+  {
+    "order_id": "8c63924e-d856-4de7-9be8-a88c768113b2",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:57.900621+00:00"
+  },
+  {
+    "order_id": "26c225f2-94e2-46ea-8f8e-7cd6e8507f4b",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:58.037413+00:00"
+  },
+  {
+    "order_id": "5eff6cd1-582d-4bb3-9381-dbe6cbe4730f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:58.171592+00:00"
+  },
+  {
+    "order_id": "7f780187-f6bc-4362-9dd1-44c1a840e9ac",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:58.307313+00:00"
+  },
+  {
+    "order_id": "5312f647-8a1e-43f5-9182-c90cee5f1258",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:58.440258+00:00"
+  },
+  {
+    "order_id": "981eaffc-e7f9-4fdf-a402-2959bf34202a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:58.572239+00:00"
+  },
+  {
+    "order_id": "64321d14-0e4b-4305-b0aa-347a55b8ad72",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:58.701076+00:00"
+  },
+  {
+    "order_id": "9e6f0016-32e8-4549-b599-9c310eecf24a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:58.834440+00:00"
+  },
+  {
+    "order_id": "e567ffd0-d022-4d8b-8523-8167cd9047eb",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:58.965552+00:00"
+  },
+  {
+    "order_id": "edb6f806-3610-4086-a5ad-e2024277e948",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:59.093228+00:00"
+  },
+  {
+    "order_id": "bede1caa-bc10-476b-98ad-5c105a5b2962",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:59.224412+00:00"
+  },
+  {
+    "order_id": "3da71b1f-4bc9-4a8f-9007-29a89bddfb7a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:59.356450+00:00"
+  },
+  {
+    "order_id": "e8bf08f4-e9b5-45c4-a346-3b2daa56e7bd",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:59.483877+00:00"
+  },
+  {
+    "order_id": "09da56dd-9eac-49e8-ae91-74cba8d430fc",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:59.612135+00:00"
+  },
+  {
+    "order_id": "1d8a4b80-9b0b-41f8-a448-63950ba2fdb7",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:59.740676+00:00"
+  },
+  {
+    "order_id": "29475ee9-8dbc-4cb4-9883-321bbe356958",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:13:59.871109+00:00"
+  },
+  {
+    "order_id": "378450f0-0a18-4be5-8f96-b33773daf672",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:00.006330+00:00"
+  },
+  {
+    "order_id": "7adf2b0b-edbf-4ae5-b740-e5cebd880ad1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:00.154654+00:00"
+  },
+  {
+    "order_id": "f06b8213-df41-4a61-8be9-56e2c3521dc7",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:00.288267+00:00"
+  },
+  {
+    "order_id": "8f8ba3c6-14cc-4716-b99a-cc0546b6d99e",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:00.418867+00:00"
+  },
+  {
+    "order_id": "0913ce70-4847-473a-8aaf-7caddcfe18f4",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:00.551925+00:00"
+  },
+  {
+    "order_id": "ad20a859-bb8c-4ac3-a4a9-a9b76e1b543f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:00.685029+00:00"
+  },
+  {
+    "order_id": "e25d81c1-c7f2-47e9-9628-efd5bb5d1b90",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:00.819309+00:00"
+  },
+  {
+    "order_id": "0fd82cee-b6d6-449e-9d23-1cd8cd6b1749",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:00.956767+00:00"
+  },
+  {
+    "order_id": "c7d205a2-70e3-4007-acfc-88d1980c4e10",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:01.087203+00:00"
+  },
+  {
+    "order_id": "12453993-f3ea-440e-a052-fd68642d2b72",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:01.221131+00:00"
+  },
+  {
+    "order_id": "43e86f61-3836-4024-b9dc-a5887b47dfa5",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:01.353916+00:00"
+  },
+  {
+    "order_id": "d66d8729-67ea-4bdc-834b-e0319ee0d664",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:01.483398+00:00"
+  },
+  {
+    "order_id": "e7da7165-39b1-41f9-8aed-6841037f5d59",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:01.611675+00:00"
+  },
+  {
+    "order_id": "bb9974bf-fb92-44b9-81e8-3f681c5dc26f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:01.744249+00:00"
+  },
+  {
+    "order_id": "234f11e0-fb9d-462f-be8e-78ccf152c071",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:01.871612+00:00"
+  },
+  {
+    "order_id": "db9f45cf-c1f0-43d7-9253-8ef33a8b8740",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:01.996519+00:00"
+  },
+  {
+    "order_id": "141d18d4-0538-4d47-8c8a-c3e129837bfc",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:02.122286+00:00"
+  },
+  {
+    "order_id": "4037e6b7-0a51-42f4-b436-e896642c8aa4",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:02.244822+00:00"
+  },
+  {
+    "order_id": "a2d7e211-679a-49e6-b160-f50b6528035d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:02.375355+00:00"
+  },
+  {
+    "order_id": "3cb7c2aa-d5ae-4299-9c2c-c4cd14a74e9d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:02.502619+00:00"
+  },
+  {
+    "order_id": "d3072bf1-1959-4f9b-8711-71d75aeb10e1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:02.637087+00:00"
+  },
+  {
+    "order_id": "1b8180c5-c265-461c-8d9b-7d7fe7c3aeb5",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:02.768388+00:00"
+  },
+  {
+    "order_id": "5f5f05c0-39f5-4fa6-95ea-ab3c3c6d4cd5",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:02.897389+00:00"
+  },
+  {
+    "order_id": "35e090ed-4a38-428f-9fd4-09aed827b3cd",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:03.036251+00:00"
+  },
+  {
+    "order_id": "7f0373e6-c0b2-4afd-ae4e-2b7cd8fa75a9",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:03.174347+00:00"
+  },
+  {
+    "order_id": "1cd6db7e-0b2f-4857-866c-fc6a85f51f47",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:03.304214+00:00"
+  },
+  {
+    "order_id": "7906d520-6209-41fd-b2fa-eca9f19f82da",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:03.435758+00:00"
+  },
+  {
+    "order_id": "d71c2f1f-fed2-4bf4-a335-5aa28e95453b",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:03.569621+00:00"
+  },
+  {
+    "order_id": "9236eb74-755b-46e0-ad44-b9c644601582",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:03.700722+00:00"
+  },
+  {
+    "order_id": "82e63cab-3001-48fb-93b7-365e0ca259ea",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:03.830484+00:00"
+  },
+  {
+    "order_id": "1b6497b8-2a7b-4a76-b51d-7d4551825003",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:03.959366+00:00"
+  },
+  {
+    "order_id": "792f41d5-c830-403b-9509-ee47faa58a43",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:04.094819+00:00"
+  },
+  {
+    "order_id": "380dadd6-d699-4a52-95fe-6652c953d6ca",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:04.233533+00:00"
+  },
+  {
+    "order_id": "62edf820-209a-4749-bc71-7daf1590fd49",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:04.366414+00:00"
+  },
+  {
+    "order_id": "7c5bbd66-f954-41c1-84a9-0c9530eaed57",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:04.494279+00:00"
+  },
+  {
+    "order_id": "6ae6be1b-bb21-4049-9f57-349ef393d8ad",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:04.625222+00:00"
+  },
+  {
+    "order_id": "1b0e26f5-fe88-4bae-bb21-ebe8dfd71dff",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:04.755187+00:00"
+  },
+  {
+    "order_id": "dde841a8-13a2-4a55-b730-e28db07ad721",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:04.889699+00:00"
+  },
+  {
+    "order_id": "e5be5a2d-6119-46b9-bc1f-cce9c51dc88f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:05.028452+00:00"
+  },
+  {
+    "order_id": "7af22634-c0f8-4b2c-adc7-7a9c61f8c9b3",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:05.158115+00:00"
+  },
+  {
+    "order_id": "d666b706-c07f-4636-a031-93c6b695d572",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:05.285696+00:00"
+  },
+  {
+    "order_id": "0d4388da-df60-4552-8065-3b85eda44752",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:05.410171+00:00"
+  },
+  {
+    "order_id": "887ca379-5726-4826-87f3-8287cf1bbb1a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:05.536582+00:00"
+  },
+  {
+    "order_id": "a99ba5a1-91fc-4dbf-881e-1a963b8c634c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:05.669433+00:00"
+  },
+  {
+    "order_id": "9b0ecef1-cde9-4bf0-a743-2f0c02162760",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:05.804175+00:00"
+  },
+  {
+    "order_id": "258dcf07-7a45-4f8f-965f-4830904bd625",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:05.950633+00:00"
+  },
+  {
+    "order_id": "66a52d7b-7b07-4e8a-b884-4042d4338686",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:06.083233+00:00"
+  },
+  {
+    "order_id": "77ff67ca-93d5-442a-9d33-086076d79a3b",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:06.220684+00:00"
+  },
+  {
+    "order_id": "04d01503-e573-4e64-a625-2a8088b4466f",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:06.354827+00:00"
+  },
+  {
+    "order_id": "01cb26d4-db2e-4c9b-983e-ed716601c293",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:06.492547+00:00"
+  },
+  {
+    "order_id": "a21b3e66-72b3-4c5e-a331-c9be5be4701c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:06.625567+00:00"
+  },
+  {
+    "order_id": "f39d54f7-5077-4106-b149-9093beca8014",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:06.754301+00:00"
+  },
+  {
+    "order_id": "ca76eb66-53d2-414f-8b47-f550ff4f302a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:06.890897+00:00"
+  },
+  {
+    "order_id": "07591463-9467-4401-8958-b868ade2217a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:07.029010+00:00"
+  },
+  {
+    "order_id": "fe26c09a-7ead-4e8b-ad8e-e890ecdf0aea",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:07.159679+00:00"
+  },
+  {
+    "order_id": "fb3065e8-7f7d-401a-bed8-26030264e020",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:07.291674+00:00"
+  },
+  {
+    "order_id": "0f731ee2-95dd-4981-bdda-baf08f8e73ef",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:07.426286+00:00"
+  },
+  {
+    "order_id": "963d3a7a-1d28-4652-bda4-0115ad6d8cd0",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:07.559271+00:00"
+  },
+  {
+    "order_id": "7ac3bbd4-034f-4a0a-a860-53b4060d1354",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:07.688054+00:00"
+  },
+  {
+    "order_id": "067e7d03-44e0-4639-8263-6fffc12c3b43",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:07.822607+00:00"
+  },
+  {
+    "order_id": "2745fff4-1bb3-4063-a988-4d413eb3a859",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:07.965993+00:00"
+  },
+  {
+    "order_id": "d4c076cf-87a2-4419-8b47-bd18f99b7eaf",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:08.115896+00:00"
+  },
+  {
+    "order_id": "63bc88b5-c29c-41b9-a075-b6114044c973",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:08.254822+00:00"
+  },
+  {
+    "order_id": "139dfece-e05c-4e22-9fc0-16d775d75efe",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:08.402535+00:00"
+  },
+  {
+    "order_id": "e2eed639-dacc-4ff1-afe2-c3ca8c3dc975",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:08.542215+00:00"
+  },
+  {
+    "order_id": "458c06a4-1337-4607-8a20-fb9482ef9739",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:08.678093+00:00"
+  },
+  {
+    "order_id": "f0247b5d-acac-4778-a798-e1d84618c42b",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:08.814671+00:00"
+  },
+  {
+    "order_id": "af97e68e-3db1-4b5a-a58d-1a9ac27bc6d5",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:08.954599+00:00"
+  },
+  {
+    "order_id": "e2bdedfc-4578-4fbb-9710-390fd662d244",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:09.094218+00:00"
+  },
+  {
+    "order_id": "ee9e9b65-ad55-4d80-b318-002244bcc8f9",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:09.234598+00:00"
+  },
+  {
+    "order_id": "8ffff62b-b3b2-41b9-ba9e-591f4a2992b8",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:09.369924+00:00"
+  },
+  {
+    "order_id": "6e3f8ee7-ee6c-412d-a079-af9e7792273e",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:09.499277+00:00"
+  },
+  {
+    "order_id": "16e620c7-ca7e-46ab-bb12-2f65929582b8",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:09.631109+00:00"
+  },
+  {
+    "order_id": "a2fc779e-78c1-46c2-a5b5-41f51511b66d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:09.765830+00:00"
+  },
+  {
+    "order_id": "dc9d7e33-62c6-401b-afea-dfa45a29b721",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:09.902336+00:00"
+  },
+  {
+    "order_id": "0529d116-a3ab-49e1-bdfc-46e01ca3fe4c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:10.042100+00:00"
+  },
+  {
+    "order_id": "382357b2-37be-4f15-ad7b-c98b2b1165d3",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:10.178008+00:00"
+  },
+  {
+    "order_id": "7850e69a-27d9-4d82-bd56-10bb287f32ff",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:10.314981+00:00"
+  },
+  {
+    "order_id": "c57aab07-19fa-4da0-8a41-d7fb45fd5762",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:10.454318+00:00"
+  },
+  {
+    "order_id": "bd37cb87-4785-46cb-9a21-fa24e4e5024d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:10.589678+00:00"
+  },
+  {
+    "order_id": "6b4c0256-9b0e-49fb-9e82-2f793dfa292e",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:10.724228+00:00"
+  },
+  {
+    "order_id": "73be0a97-72af-475c-bb2b-22557fc67c16",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:10.853562+00:00"
+  },
+  {
+    "order_id": "16ec13df-b9f5-4765-a798-617787d6f24c",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:10.983429+00:00"
+  },
+  {
+    "order_id": "872f7c32-2e79-47a2-be0d-3ba8195b2f30",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:11.117518+00:00"
+  },
+  {
+    "order_id": "31ca1ce7-db9f-4fd2-b57b-13094b71319b",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:11.255814+00:00"
+  },
+  {
+    "order_id": "bdacc451-2fbd-4378-baa2-d3434b0fe4ba",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:11.391909+00:00"
+  },
+  {
+    "order_id": "8c0ee7cb-e20c-4f16-8b7c-a9ff715862f9",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:11.524047+00:00"
+  },
+  {
+    "order_id": "0b5e019f-2ac1-4afa-ac2c-adf85119f3f1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:11.657311+00:00"
+  },
+  {
+    "order_id": "33d73896-1e5b-4ab6-98f9-c5fde962dd28",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:11.792859+00:00"
+  },
+  {
+    "order_id": "63d8de1d-771c-410a-83ca-ead1b3aafd03",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:11.925686+00:00"
+  },
+  {
+    "order_id": "3c98b3b4-b003-4bfd-8829-07994ed66879",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:12.061525+00:00"
+  },
+  {
+    "order_id": "810e6493-15a9-407e-8701-dfc756d1685d",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:12.194786+00:00"
+  },
+  {
+    "order_id": "164b4249-d119-4fcf-9aac-3a3aeae709f1",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:12.329894+00:00"
+  },
+  {
+    "order_id": "5564c4ab-59aa-4382-879b-a8b48a2cb286",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:12.465368+00:00"
+  },
+  {
+    "order_id": "eaf03a1e-9ac6-4bd8-acca-76db1050e74a",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:12.594652+00:00"
+  },
+  {
+    "order_id": "72a766aa-da0a-4c3e-a87e-1d9eef28e343",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:12.726063+00:00"
+  },
+  {
+    "order_id": "62b4e9c5-e134-47a2-bec0-b894c9727772",
+    "email": "teste@ticketmei.pt",
+    "status": "SENT",
+    "processed_at": "2026-11-25T11:14:12.855923+00:00"

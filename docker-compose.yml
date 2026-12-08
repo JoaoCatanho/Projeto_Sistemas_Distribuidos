@@ -4,6 +4,7 @@ networks:
 
 volumes:
   payment-data:
+  order-data:
 
 services:
   catalog:
@@ -87,6 +88,8 @@ services:
   order:
     build: ./order
     container_name: order
+    volumes:
+      - order-data:/app/data 
     environment:
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/ticketmei
     ports:
@@ -97,6 +100,7 @@ services:
       - payment
     networks:
       - ticketmei-net
+
   payment:
     build: ./payment
     container_name: payment
