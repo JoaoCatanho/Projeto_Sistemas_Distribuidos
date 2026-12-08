@@ -1,6 +1,7 @@
 import threading
 from fastapi.responses import JSONResponse
 from prometheus_client import Gauge
+import sqlite3
 import random
 import time
 import uuid
@@ -104,8 +105,43 @@ class CircuitBreaker:
 
 cb = CircuitBreaker()
 
+# ORDERS: dict[str, Order] = {}   compras guardadas em memória: {order_id: Order}
 
-ORDERS: dict[str, Order] = {}  # compras guardadas em memória: {order_id: Order}
+DB_PATH = os.getenv("DB_PATH", "data/orders.db")
+
+def ligar():
+    con = sqlite3.connect(DB_PATH, timeout= 15)
+    con.row_factory = sqlite3.Row
+    return con
+
+os.makedirs(os.path.dirname(DB_PATH), exist_ok= True)
+with ligar() as con:
+    con.execute("""
+        Create table if not exists orders (
+            id text primary key,
+            costumer_id text not null,
+            event_id text not null, 
+            tickets_quantity integer not null,
+            email text not null,
+            total_amount real not null,
+            created_at text not null,
+            status text not null
+        )
+""")
+
+def guardar(order: Order):
+    with ligar() as con:
+        con.execute("""
+
+            Insert or Replace into orders Values(?,?,?,?,?,?,?, ?)
+
+        """, (order.id, order.costumer_id, order.event_id, order.tickets_quantity, order.email, order.total_amount, order.created_at, order.status.value)
+        )
+
+def ler_order(order_id : str) -> Order | None:
+    with ligar() as con:
+        linha = con.execute("SELECT * FROM orders WHERE id = ?", (order_id,)).fetchone()
+    return Order(**dict(linha)) if linha else None
 
 def chama_payment(order: Order) -> bool:
     for tentativa in range(1, MAX_TENTATIVAS + 1):
@@ -164,14 +200,15 @@ def create_order(req: OrderRequest):
         created_at=datetime.now(timezone.utc).isoformat(),
         status=OrderStatus.PENDING,
     )
-    ORDERS[order_id] = order
-
+    # ORDERS[order_id] = order
+    guardar(order)
     # 3. Parte do payment
     try:
         pago = chama_payment(order)
     except CircuitoAberto:
         CB_FALLBACKS.inc()
         order.status = OrderStatus.FAILED
+        guardar(order)
         ORDERS_INITIATED.labels(status="FAILED").inc()
         return JSONResponse(
             status_code=503,
@@ -179,9 +216,11 @@ def create_order(req: OrderRequest):
         )
     if not pago:
         order.status = OrderStatus.FAILED
+        guardar(order)
         ORDERS_INITIATED.labels(status="FAILED").inc()
         raise HTTPException(status_code=502, detail="Pagamento falhou")
     order.status = OrderStatus.CONFIRMED
+    guardar(order)
 
     # 4. (parte 4) enviar "OrderCreated" para o RabbitMQ
     try:
@@ -189,7 +228,8 @@ def create_order(req: OrderRequest):
     except (pika.exceptions.AMQPError, OSError) as exc:
         order.status = OrderStatus.FAILED
         ORDERS_INITIATED.labels(status="FAILED").inc()
-        ORDERS[order_id] = order
+        guardar(order)
+        # ORDERS[order_id] = order
         raise HTTPException(
             status_code=503,
             detail="Não foi possível enviar a compra para processamento",
@@ -230,10 +270,15 @@ def publish_order_created(order: Order):
 
 
 @app.get("/orders/{order_id}")
-def get_order(order_id: str):
-    if order_id not in ORDERS:
+#def get_order(order_id: str):
+ #   if order_id not in ORDERS:
+  #      raise HTTPException(status_code=404, detail="Pedido não encontrado")
+   # return ORDERS[order_id]
+def get_order(order_id : str):
+    order = ler_order(order_id)
+    if order is None:
         raise HTTPException(status_code=404, detail="Pedido não encontrado")
-    return ORDERS[order_id]
+    return order
 
 @app.get("/metrics")
 def metrics():
