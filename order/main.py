@@ -248,7 +248,9 @@ def publish_order_created(order: Order):
     with pika.BlockingConnection(parameters) as connection:
         channel = connection.channel()
 
+        channel.exchange_declare(exchange="orders.exchange", exchange_type="direct", durable=True)
         channel.queue_declare(queue="orders.created", durable=True)
+        channel.queue_bind(queue="orders.created", exchange="orders.exchange", routing_key="order.created")
         channel.confirm_delivery()
 
         message = {
@@ -257,8 +259,8 @@ def publish_order_created(order: Order):
         }
 
         channel.basic_publish(
-            exchange="",
-            routing_key="orders.created",
+            exchange="orders.exchange", 
+            routing_key="order.created",     
             body=json.dumps(message).encode("utf-8"),
             properties=pika.BasicProperties(
                 content_type="application/json",
@@ -267,8 +269,6 @@ def publish_order_created(order: Order):
             ),
             mandatory=True,
         )
-
-
 @app.get("/orders/{order_id}")
 #def get_order(order_id: str):
  #   if order_id not in ORDERS:

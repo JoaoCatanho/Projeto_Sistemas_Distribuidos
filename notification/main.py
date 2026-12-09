@@ -126,6 +126,8 @@ def main():
             with pika.BlockingConnection(parameters) as connection:
                 channel = connection.channel()
                 channel.queue_declare(queue=QUEUE_NAME, durable=True)
+                channel.exchange_declare(exchange="orders.exchange", exchange_type="direct", durable=True)
+                channel.queue_bind(queue=QUEUE_NAME, exchange="orders.exchange", routing_key="order.created")               
                 channel.basic_qos(prefetch_count=1)
                 channel.basic_consume(
                     queue=QUEUE_NAME,
