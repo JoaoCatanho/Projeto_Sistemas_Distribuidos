@@ -47,10 +47,10 @@ images:
   newTag: c5f17ba458ccb46526c292db8718b414737a2b5b
 - name: ticketmei-notification
   newName: ghcr.io/joaocatanho/ticketmei-notification
-  newTag: 0b16d06bcd821263c037a20b8d917727ba6c6a26
+  newTag: 2c21aba0e1c30f8dad5a903f527c3cbf7080f683
 - name: ticketmei-order
   newName: ghcr.io/joaocatanho/ticketmei-order
-  newTag: 0b16d06bcd821263c037a20b8d917727ba6c6a26
+  newTag: 2c21aba0e1c30f8dad5a903f527c3cbf7080f683
 - name: ticketmei-payment
   newName: ghcr.io/joaocatanho/ticketmei-payment
   newTag: c5f17ba458ccb46526c292db8718b414737a2b5b
