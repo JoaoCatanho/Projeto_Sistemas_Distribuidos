@@ -1,0 +1,17 @@
+# Volume único da aplicação no cluster global.
+# A ResourceQuota grupo11-quota só permite 2 PVCs e 1536Mi no total, por isso
+# o Order, o Payment, o Inventory e o Notification partilham este volume NFS
+# (ReadWriteMany). Cada serviço escreve na sua própria pasta dentro dele.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ticketmei-data
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+spec:
+  storageClassName: nfs-csi
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 512Mi

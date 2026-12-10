@@ -8,7 +8,8 @@
 #   - RabbitMQ, Prometheus e Grafana são do professor: não instalamos os nossos;
 #   - sem cAdvisor (privileged + hostPath são proibidos);
 #   - PSA "restricted": nada corre como root;
-#   - PVC na StorageClass nfs-csi, com 256Mi cada (a quota do grupo é 1536Mi);
+#   - um só PVC (ticketmei-data, nfs-csi) partilhado pelos serviços com dados:
+#     a quota do grupo só permite 2 PVCs e 1536Mi; o Redis usa emptyDir;
 #   - métricas recolhidas pelo Prometheus do cluster via ServiceMonitor.
 # =====================================================================
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -18,6 +19,7 @@ resources:
   - ../k8s
   - monitoring.yaml      # ServiceMonitor + NetworkPolicies
   - ingress.yaml         # acesso de fora ao API Gateway
+  - storage.yaml         # PVC único partilhado (quota: 2 PVCs, 1536Mi)
 
 namespace: grupo11
 
@@ -223,31 +225,92 @@ patches:
           capabilities:
             drop: [ALL]
 
-  # ---------- 4. Volumes no NFS do cluster ----------
-  # A ResourceQuota grupo11-quota limita requests.storage a 1536Mi no total.
-  # Há 5 volumes (order, payment, inventory, notification, redis): com 256Mi
-  # cada são 1280Mi. As bases SQLite, o log e o AOF do Redis cabem bem.
-  - target:
+  # ---------- 4. Volumes: um só PVC partilhado ----------
+  # A ResourceQuota grupo11-quota permite no máximo 2 PVCs e 1536Mi no total.
+  # Os 4 PVCs de k8s/ são substituídos pelo ticketmei-data (storage.yaml),
+  # montado em /app/data no Order, Payment, Inventory e Notification.
+  # As bases de dados ficam em pastas separadas (order/, payment/, inventory/),
+  # escolhidas pelas variáveis de ambiente abaixo; o log do Notification fica
+  # na raiz do volume. Cada ficheiro continua a ter um único dono.
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
       kind: PersistentVolumeClaim
+      metadata:
+        name: order-data
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: payment-data
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: inventory-data
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: notification-data
+        namespace: ticketmei
+  - target:
+      kind: Deployment
+      name: (order|payment|inventory|notification)
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/volumes/0
+        value:
+          name: data
+          persistentVolumeClaim:
+            claimName: ticketmei-data
+  # O env do Order já foi substituído no passo 2 (RabbitMQ); acrescenta-se ao fim.
+  - target:
+      kind: Deployment
+      name: order
     patch: |-
       - op: add
-        path: /spec/storageClassName
-        value: nfs-csi
-      - op: replace
-        path: /spec/resources/requests/storage
-        value: 256Mi
-  # O volume do Redis vem do volumeClaimTemplate do StatefulSet, que não é
-  # um objeto PersistentVolumeClaim, por isso precisa do seu próprio patch.
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: DB_PATH
+          value: /app/data/order/orders.db
+  - target:
+      kind: Deployment
+      name: payment
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env
+        value:
+          - name: PAYMENT_DB_PATH
+            value: /app/data/payment/payments.db
+  - target:
+      kind: Deployment
+      name: inventory
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env
+        value:
+          - name: INVENTORY_DB_PATH
+            value: /app/data/inventory/inventory.db
+  # Redis: só guarda contadores do rate limiter que expiram em 2 s, por isso
+  # no global não gasta um dos 2 PVCs; usa um emptyDir.
   - target:
       kind: StatefulSet
       name: redis
     patch: |-
+      - op: remove
+        path: /spec/volumeClaimTemplates
       - op: add
-        path: /spec/volumeClaimTemplates/0/spec/storageClassName
-        value: nfs-csi
-      - op: replace
-        path: /spec/volumeClaimTemplates/0/spec/resources/requests/storage
-        value: 256Mi
+        path: /spec/template/spec/volumes
+        value:
+          - name: data
+            emptyDir: {}
 
   # ---------- 5. Services com porta "http" e etiqueta para o ServiceMonitor ----------
   - target:
