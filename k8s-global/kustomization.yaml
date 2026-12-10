@@ -8,7 +8,7 @@
 #   - RabbitMQ, Prometheus e Grafana são do professor: não instalamos os nossos;
 #   - sem cAdvisor (privileged + hostPath são proibidos);
 #   - PSA "restricted": nada corre como root;
-#   - PVC na StorageClass nfs-csi;
+#   - PVC na StorageClass nfs-csi, com 256Mi cada (a quota do grupo é 1536Mi);
 #   - métricas recolhidas pelo Prometheus do cluster via ServiceMonitor.
 # =====================================================================
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -224,17 +224,35 @@ patches:
             drop: [ALL]
 
   # ---------- 4. Volumes no NFS do cluster ----------
+  # A ResourceQuota grupo11-quota limita requests.storage a 1536Mi no total.
+  # Há 5 volumes (order, payment, inventory, notification, redis): com 256Mi
+  # cada são 1280Mi. As bases SQLite, o log e o AOF do Redis cabem bem.
   - target:
       kind: PersistentVolumeClaim
     patch: |-
       - op: add
         path: /spec/storageClassName
         value: nfs-csi
+      - op: replace
+        path: /spec/resources/requests/storage
+        value: 256Mi
+  # O volume do Redis vem do volumeClaimTemplate do StatefulSet, que não é
+  # um objeto PersistentVolumeClaim, por isso precisa do seu próprio patch.
+  - target:
+      kind: StatefulSet
+      name: redis
+    patch: |-
+      - op: add
+        path: /spec/volumeClaimTemplates/0/spec/storageClassName
+        value: nfs-csi
+      - op: replace
+        path: /spec/volumeClaimTemplates/0/spec/resources/requests/storage
+        value: 256Mi
 
   # ---------- 5. Services com porta "http" e etiqueta para o ServiceMonitor ----------
   - target:
       kind: Service
-      name: (api-gateway|catalog|order|payment|notification)
+      name: (api-gateway|catalog|order|payment|inventory|notification)
     patch: |-
       - op: add
         path: /metadata/labels
