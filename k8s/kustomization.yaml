@@ -6,6 +6,7 @@ resources:
 - api-gateway/service.yaml
 - catalog/deployment.yaml
 - catalog/service.yaml
+- order/pvc.yaml
 - order/deployment.yaml
 - order/service.yaml
 - payment/pvc.yaml
