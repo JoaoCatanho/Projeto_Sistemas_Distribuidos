@@ -1,0 +1,245 @@
+# =====================================================================
+# CLUSTER GLOBAL (cluster partilhado da UMa, gerido pelo ArgoCD do professor)
+# O ArgoCD do grupo deve vigiar ESTA pasta: k8s-global (branch main)
+#
+# Reaproveita os manifestos de k8s/ (incluindo as tags das imagens que a CI
+# atualiza) e muda só o que o cluster global exige (ClusterCredentials):
+#   - tudo no namespace do grupo;
+#   - RabbitMQ, Prometheus e Grafana são do professor: não instalamos os nossos;
+#   - sem cAdvisor (privileged + hostPath são proibidos);
+#   - PSA "restricted": nada corre como root;
+#   - PVC na StorageClass nfs-csi;
+#   - métricas recolhidas pelo Prometheus do cluster via ServiceMonitor.
+# =====================================================================
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../k8s
+  - monitoring.yaml      # ServiceMonitor + NetworkPolicies
+  - ingress.yaml         # acesso de fora ao API Gateway
+
+namespace: grupo11
+
+patches:
+  # ---------- 1. Remover o que no global já existe ou é proibido ----------
+  # Namespace: já existe (grupo11), é do professor
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Namespace
+      metadata:
+        name: ticketmei
+  # cAdvisor: privileged + hostPath (proibido pelo PSA restricted)
+  - patch: |-
+      $patch: delete
+      apiVersion: apps/v1
+      kind: DaemonSet
+      metadata:
+        name: cadvisor
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: cadvisor
+        namespace: ticketmei
+  # RabbitMQ: usamos o do professor (rabbitmq-system)
+  - patch: |-
+      $patch: delete
+      apiVersion: apps/v1
+      kind: StatefulSet
+      metadata:
+        name: rabbitmq
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: rabbitmq
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Secret
+      metadata:
+        name: rabbitmq-credentials
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: rabbitmq-config
+        namespace: ticketmei
+  # Prometheus e Grafana: usamos os do professor (monitoring)
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: ServiceAccount
+      metadata:
+        name: prometheus
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: rbac.authorization.k8s.io/v1
+      kind: Role
+      metadata:
+        name: prometheus-discovery
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: rbac.authorization.k8s.io/v1
+      kind: RoleBinding
+      metadata:
+        name: prometheus-discovery
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: prometheus-config
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: prometheus-data
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: prometheus
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: prometheus
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: grafana-provisioning
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: grafana-dashboards
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: grafana-data
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: grafana
+        namespace: ticketmei
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: grafana
+        namespace: ticketmei
+
+  # ---------- 2. RabbitMQ partilhado do professor ----------
+  # A app lê RABBITMQ_URL; construímo-lo a partir do Secret que o professor
+  # já criou no namespace. $(VAR) é expandido pelo Kubernetes.
+  # O vhost "/grupo11" vai codificado no URL como "%2Fgrupo11".
+  - target:
+      kind: Deployment
+      name: (order|notification)
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/env
+        value:
+          - name: RABBITMQ_USER
+            valueFrom:
+              secretKeyRef:
+                name: grupo11-user-user-credentials
+                key: username
+          - name: RABBITMQ_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: grupo11-user-user-credentials
+                key: password
+          - name: RABBITMQ_URL
+            value: amqp://$(RABBITMQ_USER):$(RABBITMQ_PASSWORD)@rabbitmq.rabbitmq-system.svc.cluster.local:5672/%2Fgrupo11
+
+  # ---------- 3. PSA restricted: não correr como root ----------
+  - target:
+      kind: Deployment
+    patch: |-
+      - op: add
+        path: /spec/template/spec/securityContext
+        value:
+          runAsNonRoot: true
+          runAsUser: 1000
+          runAsGroup: 1000
+          fsGroup: 1000          # dá permissão de escrita nos volumes NFS
+          seccompProfile:
+            type: RuntimeDefault
+      - op: add
+        path: /spec/template/spec/containers/0/securityContext
+        value:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: [ALL]
+  - target:
+      kind: StatefulSet
+      name: redis
+    patch: |-
+      - op: add
+        path: /spec/template/spec/securityContext
+        value:
+          runAsNonRoot: true
+          runAsUser: 999         # utilizador "redis" da imagem
+          runAsGroup: 999
+          fsGroup: 999
+          seccompProfile:
+            type: RuntimeDefault
+      - op: add
+        path: /spec/template/spec/containers/0/securityContext
+        value:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: [ALL]
+
+  # ---------- 4. Volumes no NFS do cluster ----------
+  - target:
+      kind: PersistentVolumeClaim
+    patch: |-
+      - op: add
+        path: /spec/storageClassName
+        value: nfs-csi
+
+  # ---------- 5. Services com porta "http" e etiqueta para o ServiceMonitor ----------
+  - target:
+      kind: Service
+      name: (api-gateway|catalog|order|payment|notification)
+    patch: |-
+      - op: add
+        path: /metadata/labels
+        value:
+          ticketmei-metrics: "true"
+      - op: add
+        path: /spec/ports/0/name
+        value: http

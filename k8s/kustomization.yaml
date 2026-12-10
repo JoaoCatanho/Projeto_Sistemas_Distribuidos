@@ -8,6 +8,7 @@ resources:
 - catalog/service.yaml
 - order/deployment.yaml
 - order/service.yaml
+- order/pvc.yaml
 - payment/pvc.yaml
 - payment/deployment.yaml
 - payment/service.yaml
