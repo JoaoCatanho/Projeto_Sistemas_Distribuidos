@@ -57,7 +57,7 @@ images:
   newTag: c33136c66d3cc0973e0350cecd575cf229a92ac5
 - name: ticketmei-order
   newName: ghcr.io/joaocatanho/ticketmei-order
-  newTag: c33136c66d3cc0973e0350cecd575cf229a92ac5
+  newTag: 2e3babc0410b462ef7e6f91d24742845dfc4031a
 - name: ticketmei-payment
   newName: ghcr.io/joaocatanho/ticketmei-payment
   newTag: c33136c66d3cc0973e0350cecd575cf229a92ac5
