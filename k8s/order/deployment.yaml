@@ -4,7 +4,7 @@ metadata:
   name: order
   namespace: ticketmei
 spec:
-  # ORDERS is currently stored in the application's memory.
+  # Uma instância é proprietária da base de dados SQLite (OrderDB) no volume persistente.
   replicas: 1
   strategy:
     type: Recreate
@@ -29,9 +29,15 @@ spec:
                 secretKeyRef:
                   name: rabbitmq-credentials
                   key: url
-          # The current Order application does not expose /metrics.
+          volumeMounts:
+            - name: data
+              mountPath: /app/data   # OrderDB (SQLite) fica no volume persistente
           readinessProbe:
             tcpSocket:
               port: http
             periodSeconds: 5
             timeoutSeconds: 2
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: order-data
