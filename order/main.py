@@ -1,6 +1,6 @@
 import threading
 from fastapi.responses import JSONResponse
-from prometheus_client import Gauge
+from prometheus_client import Gauge, Histogram
 import sqlite3
 import random
 import time
@@ -19,6 +19,7 @@ app = FastAPI(title="TicketMEI - Order")
 
 CATALOG_URL = "http://catalog:8001/events"  # URL do serviço Catalog
 PAYMENT_URL = "http://payment:8003/payments" # URL do payment
+INVENTORY_URL = os.getenv("INVENTORY_URL", "http://inventory:8005/inventory")
 CB_STATE = Gauge("circuit_breaker_state", "0=Closed, 1=Open, 2=Half-Open")
 
 
@@ -33,6 +34,21 @@ ORDERS_INITIATED = Counter(
 
 PAYMENT_REQUEST_NUMBER = Counter("payment_client_requests_total", "Pedidos do Order ao Payment (cada tentativa conta)",
     ["status"],)
+
+# ---------- Métricas da Saga ----------
+SAGA_INITIATED = Counter("saga_transactions_initiated_total", "Sagas de checkout iniciadas")
+SAGA_SUCCESS = Counter("saga_transactions_success_total", "Sagas concluídas com sucesso")
+SAGA_ABORTED = Counter("saga_transactions_aborted_total", "Sagas abortadas (falharam)")
+SAGA_COMPENSATIONS = Counter(
+    "saga_compensations_executed_total",
+    "Compensações (release do bilhete) executadas",
+    ["outcome"],  # success ou failed
+)
+SAGA_DURATION = Histogram(
+    "saga_duration_seconds",
+    "Duração da Saga, para comparar sucesso vs compensada",
+    ["result"],  # success, compensated, aborted
+)
 
 CB_FALLBACKS = Counter("circuit_breaker_fallbacks_total",
     "Compras recusadas logo porque o circuito estava aberto")
@@ -65,7 +81,6 @@ class Order(BaseModel):
 
 class CircuitoAberto(Exception):
     """O circuito está aberto: nem tentamos chamar o Payment."""
-
 
 class CircuitBreaker:
     CLOSED, OPEN, HALF_OPEN = 0, 1, 2
@@ -202,39 +217,48 @@ def create_order(req: OrderRequest):
     )
     # ORDERS[order_id] = order
     guardar(order)
-    # 3. Parte do payment
+
+       # ===================== SAGA ORQUESTRADA =====================
+    # O Order é o orquestrador: manda cada serviço fazer um passo e,
+    # se um passo falhar, manda desfazer os anteriores (compensação).
+    SAGA_INITIATED.inc()
+    inicio = time.monotonic()
+
+    # Passo 1 da Saga: reservar os bilhetes no Inventory
+    reserva = reservar_bilhetes(order)
+    if reserva != "OK":
+        if reserva == "INCERTO":
+            compensar(order)  # o release é idempotente, por isso é seguro tentar
+        return abortar(order, inicio, "aborted",
+                       409 if reserva == "SEM_STOCK" else 503,
+                       "Sem bilhetes disponíveis" if reserva == "SEM_STOCK"
+                       else "Inventory indisponível")
+
+    # Passo 2 da Saga: cobrar no Payment (com retry + circuit breaker)
     try:
         pago = chama_payment(order)
     except CircuitoAberto:
         CB_FALLBACKS.inc()
-        order.status = OrderStatus.FAILED
-        guardar(order)
-        ORDERS_INITIATED.labels(status="FAILED").inc()
-        return JSONResponse(
-            status_code=503,
-            content={"error": "Payment system unavailable, try again later"},
-        )
+        compensar(order)  # COMPENSAÇÃO: devolver os bilhetes
+        return abortar(order, inicio, "compensated", 503,
+                       "Payment system unavailable, try again later")
     if not pago:
-        order.status = OrderStatus.FAILED
-        guardar(order)
-        ORDERS_INITIATED.labels(status="FAILED").inc()
-        raise HTTPException(status_code=502, detail="Pagamento falhou")
+        compensar(order)  # COMPENSAÇÃO: devolver os bilhetes
+        return abortar(order, inicio, "compensated", 502, "Pagamento falhou")
+
+    # Passo 3 da Saga: confirmar a compra na OrderDB
     order.status = OrderStatus.CONFIRMED
     guardar(order)
+    SAGA_SUCCESS.inc()
+    SAGA_DURATION.labels(result="success").observe(time.monotonic() - inicio)
+    ORDERS_INITIATED.labels(status="CONFIRMED").inc()
 
-    # 4. (parte 4) enviar "OrderCreated" para o RabbitMQ
+    # Depois da Saga: avisar o Notification (assíncrono).
+    # A compra já está paga; se o RabbitMQ falhar não a desfazemos.
     try:
         publish_order_created(order)
     except (pika.exceptions.AMQPError, OSError) as exc:
-        order.status = OrderStatus.FAILED
-        ORDERS_INITIATED.labels(status="FAILED").inc()
-        guardar(order)
-        # ORDERS[order_id] = order
-        raise HTTPException(
-            status_code=503,
-            detail="Não foi possível enviar a compra para processamento",
-        ) from exc
-    ORDERS_INITIATED.labels(status="CONFIRMED").inc()
+        print(f"[order] OrderCreated não publicado para {order.id}: {exc}")
     return order
 
 
@@ -269,11 +293,56 @@ def publish_order_created(order: Order):
             ),
             mandatory=True,
         )
+
+def reservar_bilhetes(order: Order) -> str:
+    """Devolve "OK", "SEM_STOCK" ou "INCERTO" (erro/timeout)."""
+    try:
+        r = httpx.post(
+            f"{INVENTORY_URL}/reserve",
+            json={"order_id": order.id, "event_id": order.event_id,
+                  "quantity": order.tickets_quantity},
+            timeout=3.0,
+        )
+    except httpx.RequestError:
+        return "INCERTO"
+    if r.status_code == 200:
+        return "OK"
+    if r.status_code == 409:
+        return "SEM_STOCK"
+    return "INCERTO"
+
+
+def compensar(order: Order) -> bool:
+    """Transação de compensação: POST /inventory/release (até 3 tentativas)."""
+    for tentativa in range(1, MAX_TENTATIVAS + 1):
+        try:
+            r = httpx.post(
+                f"{INVENTORY_URL}/release",
+                json={"order_id": order.id, "event_id": order.event_id,
+                      "quantity": order.tickets_quantity},
+                timeout=3.0,
+            )
+            if r.status_code == 200:
+                SAGA_COMPENSATIONS.labels(outcome="success").inc()
+                return True
+        except httpx.RequestError:
+            pass
+        time.sleep(random.uniform(0, 0.1 * 2 ** tentativa))
+    SAGA_COMPENSATIONS.labels(outcome="failed").inc()
+    return False
+
+
+def abortar(order: Order, inicio: float, resultado: str, http_status: int, erro: str):
+    """Marca a compra FAILED, conta a Saga como abortada e responde ao cliente."""
+    order.status = OrderStatus.FAILED
+    guardar(order)
+    SAGA_ABORTED.inc()
+    SAGA_DURATION.labels(result=resultado).observe(time.monotonic() - inicio)
+    ORDERS_INITIATED.labels(status="FAILED").inc()
+    return JSONResponse(status_code=http_status, content={"error": erro})
+
 @app.get("/orders/{order_id}")
-#def get_order(order_id: str):
- #   if order_id not in ORDERS:
-  #      raise HTTPException(status_code=404, detail="Pedido não encontrado")
-   # return ORDERS[order_id]
+
 def get_order(order_id : str):
     order = ler_order(order_id)
     if order is None:
