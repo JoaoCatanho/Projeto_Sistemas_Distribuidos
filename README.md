@@ -8,6 +8,7 @@ Projeto da unidade curricular de **Sistemas Distribuídos** (MEI, Universidade d
 | Parte I, Fase 2 | Order, Notification e RabbitMQ (comunicação assíncrona com `OrderCreated`) |
 | Parte I, Fase 3 | Kubernetes, CI/CD com GitHub Actions + Argo CD, rate limiter com Redis no Gateway |
 | **Parte II, Fase 1** | **Payment, chamada síncrona Order → Payment com retry (backoff exponencial + jitter) e circuit breaker** |
+| **Parte II, Fase 2** | **Inventory: stock por evento com reserva atómica (sem overbooking) e libertação para compensação** (Saga em curso) |
 
 ---
 
@@ -40,6 +41,7 @@ Projeto da unidade curricular de **Sistemas Distribuídos** (MEI, Universidade d
 | order | 8002 | Cria compras; chama o Payment com retry + circuit breaker; publica `OrderCreated` |
 | notification | 8003 | Consome `OrderCreated`, simula o email e expõe métricas |
 | payment | 8004 → 8003 | Simula pagamentos, erros e atrasos; SQLite. Dentro do Docker é `payment:8003` |
+| inventory | 8005 | Stock de bilhetes por evento; reserva atómica e libertação; SQLite |
 | rabbitmq | 5672 / 15672 / 15692 | Broker AMQP / consola web / métricas |
 | redis | 6379 | Contadores do rate limiter |
 | prometheus | 9090 | Recolhe as métricas de todos os serviços |
@@ -144,6 +146,42 @@ Invoke-RestMethod -Method Post -Uri http://localhost:8004/payments/configure-fau
 Invoke-RestMethod -Method Post -Uri http://localhost:8004/payments/configure-faults -ContentType "application/json" -Body '{}'
 ```
 
+### Inventory (porta 8005)
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| POST | `/inventory/stock` | `{"event_id", "total_tickets"}` define o total de um evento (**201** se for novo, **200** se já existia). Os disponíveis passam a ser o total menos o que está reservado; **409** se o total ficar abaixo do reservado |
+| POST | `/inventory/reserve` | `{"order_id", "event_id", "quantity"}` desconta os bilhetes. **201** reservado; **409** sem bilhetes suficientes; **404** evento sem stock |
+| POST | `/inventory/release` | `{"order_id"}` devolve os bilhetes dessa reserva (compensação da Saga). **200**; **404** se a reserva não existir |
+| GET | `/inventory/{event_id}` | `{"event_id", "total_tickets", "available_tickets"}`; **404** se não existir |
+| GET | `/metrics` | Métricas no formato Prometheus |
+
+- **Sem overbooking:** a reserva é uma única instrução `UPDATE stock SET available_tickets = available_tickets - n WHERE event_id = ? AND available_tickets >= n`, dentro de uma transação `BEGIN IMMEDIATE`. O SQLite só permite uma transação de escrita de cada vez, por isso a verificação e a subtração nunca se intercalam com outra reserva. Um `CHECK (available_tickets >= 0)` na tabela é uma segunda barreira.
+- **Idempotência:** cada reserva fica registada pelo `order_id`. Repetir a mesma reserva devolve **200** sem descontar outra vez; repetir uma libertação não devolve bilhetes a mais. Reservar de novo uma compra já libertada, ou com outros dados, dá **409**.
+- **Sem stock inicial:** o Inventory arranca vazio. Enquanto um evento não tiver stock, as reservas recebem **404**. O stock de cada evento define-se com `POST /inventory/stock` e fica guardado na base de dados, por isso só é preciso repetir num ambiente novo (volume ou PVC apagado).
+- Uma única réplica é dona da base de dados (`/app/data/inventory.db`), num volume `inventory-data` no Compose e num PVC no Kubernetes.
+
+Teste local (1000 reservas concorrentes de 1 bilhete com stock 20): **20 × 201** e **980 × 409**, `available_tickets = 0`, e a soma de disponíveis com reservados igual ao total.
+
+Stock dos eventos do Catalog (correr uma vez num ambiente novo):
+```powershell
+'evt-101=60000','evt-102=50000','evt-103=55000','evt-104=20000' | ForEach-Object {
+  $id, $total = $_ -split '='
+  Invoke-RestMethod -Method Post -Uri http://localhost:8005/inventory/stock -ContentType "application/json" -Body (@{event_id=$id; total_tickets=[int]$total} | ConvertTo-Json)
+}
+```
+No Kubernetes, abrir antes `kubectl -n ticketmei port-forward svc/inventory 8005:8005`.
+
+```powershell
+# Evento de teste com 20 bilhetes
+Invoke-RestMethod -Method Post -Uri http://localhost:8005/inventory/stock -ContentType "application/json" -Body '{"event_id": "evt-test", "total_tickets": 20}'
+# Reservar 2 bilhetes para uma compra
+Invoke-RestMethod -Method Post -Uri http://localhost:8005/inventory/reserve -ContentType "application/json" -Body '{"order_id": "o-1", "event_id": "evt-test", "quantity": 2}'
+# Libertar (compensação)
+Invoke-RestMethod -Method Post -Uri http://localhost:8005/inventory/release -ContentType "application/json" -Body '{"order_id": "o-1"}'
+Invoke-RestMethod http://localhost:8005/inventory/evt-test
+```
+
 ## 3. Resiliência: retry e circuit breaker
 
 O Order chama o Payment de forma síncrona. Para que uma falha no Payment não arraste o Order, a chamada passa por dois mecanismos.
@@ -183,6 +221,11 @@ O Order chama o Payment de forma síncrona. Para que uma falha no Payment não a
 | Order | `circuit_breaker_fallbacks_total` | Counter | – |
 | Payment | `payment_requests_total` | Counter | `http_status` |
 | Payment | `payment_processing_duration_seconds` | Histogram | – |
+| Inventory | `inventory_requests_total` | Counter | `endpoint`, `http_status` |
+| Inventory | `inventory_request_duration_seconds` | Histogram | `endpoint` |
+| Inventory | `inventory_reservations_total` | Counter | `outcome` (`reserved`, `duplicate`, `insufficient_stock`, `event_not_found`, `conflict`) |
+| Inventory | `inventory_releases_total` | Counter | `outcome` (`released`, `already_released`, `not_found`) |
+| Inventory | `inventory_available_tickets` | Gauge | `event_id` |
 
 As métricas HTTP são registadas num middleware. O label `endpoint` usa o padrão da rota (ex.: `/events/{event_id}`) e não o URL concreto, para não criar uma série nova por cada id. A biblioteca `prometheus_client` também exporta automaticamente métricas do processo (`process_cpu_seconds_total`, `process_resident_memory_bytes`).
 
@@ -277,6 +320,9 @@ Consulta [o guia de instalação, acesso e sincronização](argocd/README.md).
 | http://localhost:8002/metrics | Métricas do Order (inclui o circuit breaker) |
 | http://localhost:8004/docs | Swagger do Payment |
 | http://localhost:8004/metrics | Métricas do Payment |
+| http://localhost:8005/docs | Swagger do Inventory |
+| http://localhost:8005/inventory/evt-101 | Stock de um evento |
+| http://localhost:8005/metrics | Métricas do Inventory |
 | http://localhost:15672 | Consola do RabbitMQ |
 
 ---
@@ -284,7 +330,7 @@ Consulta [o guia de instalação, acesso e sincronização](argocd/README.md).
 ## 7. Monitorização (Prometheus e Grafana)
 
 ### Prometheus
-Configurado em `prometheus/prometheus.yml`, com `scrape_interval: 5s` e os jobs `api-gateway:8000`, `catalog:8001`, `cadvisor:8080`, `order:8002`, `payment:8003` e `notification:8003`.
+Configurado em `prometheus/prometheus.yml`, com `scrape_interval: 5s` e os jobs `api-gateway:8000`, `catalog:8001`, `cadvisor:8080`, `order:8002`, `payment:8003`, `inventory:8005` e `notification:8003`.
 
 Queries úteis:
 

@@ -25,3 +25,7 @@ scrape_configs:
   - job_name: 'payment'
     static_configs:
       - targets: ['payment:8003']
+
+  - job_name: 'inventory'
+    static_configs:
+      - targets: ['inventory:8005']

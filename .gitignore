@@ -3,3 +3,4 @@ Pdfs/
 __pycache__/
 .DS_Store
 payment/data/
+inventory/data/

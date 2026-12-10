@@ -11,6 +11,9 @@ resources:
 - payment/pvc.yaml
 - payment/deployment.yaml
 - payment/service.yaml
+- inventory/pvc.yaml
+- inventory/deployment.yaml
+- inventory/service.yaml
 - notification/pvc.yaml
 - notification/deployment.yaml
 - notification/service.yaml
