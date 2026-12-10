@@ -45,16 +45,19 @@ configMapGenerator:
 images:
 - name: ticketmei-api-gateway
   newName: ghcr.io/joaocatanho/ticketmei-api-gateway
-  newTag: c5f17ba458ccb46526c292db8718b414737a2b5b
+  newTag: c33136c66d3cc0973e0350cecd575cf229a92ac5
 - name: ticketmei-catalog
   newName: ghcr.io/joaocatanho/ticketmei-catalog
-  newTag: c5f17ba458ccb46526c292db8718b414737a2b5b
+  newTag: c33136c66d3cc0973e0350cecd575cf229a92ac5
+- name: ticketmei-inventory
+  newName: ghcr.io/joaocatanho/ticketmei-inventory
+  newTag: c33136c66d3cc0973e0350cecd575cf229a92ac5
 - name: ticketmei-notification
   newName: ghcr.io/joaocatanho/ticketmei-notification
-  newTag: 2c21aba0e1c30f8dad5a903f527c3cbf7080f683
+  newTag: c33136c66d3cc0973e0350cecd575cf229a92ac5
 - name: ticketmei-order
   newName: ghcr.io/joaocatanho/ticketmei-order
-  newTag: 2c21aba0e1c30f8dad5a903f527c3cbf7080f683
+  newTag: c33136c66d3cc0973e0350cecd575cf229a92ac5
 - name: ticketmei-payment
   newName: ghcr.io/joaocatanho/ticketmei-payment
-  newTag: c5f17ba458ccb46526c292db8718b414737a2b5b
+  newTag: c33136c66d3cc0973e0350cecd575cf229a92ac5
