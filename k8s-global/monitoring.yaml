@@ -14,7 +14,7 @@ spec:
   endpoints:
     - port: http
       path: /metrics
-      interval: 15s
+      interval: 60s
 ---
 # Deixa o Prometheus (namespace monitoring) entrar nos nossos pods.
 apiVersion: networking.k8s.io/v1

@@ -361,6 +361,10 @@ O Grafana configura-se automaticamente no arranque, sem passos manuais:
 |---|---|
 | **TicketMei - P1** (`dasboard1.json`) | Débito do Gateway (RPS), latência p95/p99, taxa de erros HTTP (%), CPU e memória por container |
 | **TicketMEI - Order e Payment** (`k8s/grafana/dashboard-order-payment.json`) | Estado e histórico do circuito, disponibilidade do Payment, erros HTTP, latência p95 e fallbacks |
+| **TicketMEI - Saga e Inventory** (`k8s/grafana/dashboard-saga.json`) | Sagas iniciadas, concluídas e abortadas, compensações (OK e falhadas), reservas e releases no Inventory, bilhetes livres por evento e duração p95 da Saga |
+
+O dashboard da Saga escolhe a datasource Prometheus por uma variável (`DS`),
+por isso também pode ser importado no Grafana do cluster global.
 
 O dashboard de Order e Payment é carregado pelo Grafana no Compose e no
 Kubernetes. Os painéis do circuito precisam de `circuit_breaker_state` e
@@ -427,6 +431,38 @@ docker compose run --rm k6 run circuit-breaker-test.js
 - O `http_req_failed` de 44,5% corresponde quase todo aos 503 intencionais.
 - A latência elevada mostra que, a 50 compras/s, o **próprio Order é o gargalo**: cada compra faz duas chamadas HTTP e abre uma ligação nova ao RabbitMQ. Melhoria futura: reutilizar a ligação ao RabbitMQ e usar endpoints assíncronos.
 
+### Teste da Saga (Parte II, Fase 2)
+
+Script: `k6/saga-test.js`. **1000 VUs** tentam comprar 1 bilhete cada, ao mesmo
+tempo, de um evento com **20 bilhetes** livres. O Payment fica com 30% de erros
+500 durante o teste, para haver compensações.
+
+```bash
+docker compose --profile testing run --rm k6 run saga-test.js
+```
+
+- O `setup` deixa 20 bilhetes livres em `EVENT_ID` (por omissão `evt-104`):
+  soma 20 ao que já está reservado, por isso o teste pode ser repetido.
+- O `teardown` repõe o Payment e confirma no Inventory que não foram vendidos
+  mais de 20 bilhetes. Os limites (`thresholds`) falham o teste se houver mais
+  de 20 compras confirmadas.
+- Variáveis: `EVENT_ID`, `VUS`, `PAYMENT_ERROR_RATE`, `ORDER_URL`,
+  `INVENTORY_URL`, `FAULTS_URL` (ex.: `-e PAYMENT_ERROR_RATE=0.5`).
+
+#### Resultados (Docker Desktop, um portátil)
+
+| | Valor |
+|---|---|
+| Compras | 1000 em ~6 s, Payment com 30% de erros |
+| 201 CONFIRMED | **20** (exatamente os bilhetes que havia) |
+| 409 sem bilhetes | 973 (a Saga aborta no 1.º passo, nada a compensar) |
+| 502/503 com compensação | 7 (o pagamento falhou; o bilhete voltou ao Inventory e foi vendido a outro comprador) |
+| Bilhetes livres no fim | 0, nunca abaixo de 0 |
+
+Não subas muito a taxa de erros: com 50% ou mais, o circuit breaker abre logo
+nas primeiras compras e, nos 15 s em que fica aberto, todas as compras são
+compensadas. O teste continua sem overbooking, mas vende 0 bilhetes.
+
 ---
 
 ## 9. Uso de IA
@@ -443,5 +479,6 @@ O enunciado permite o uso de ferramentas de IA, desde que identificadas. Ferrame
 | Payment | Codex: implementação dos endpoints, simulação de falhas e atrasos, persistência SQLite e integração com Compose, Kubernetes, Prometheus e CI. |
 | Order: retry e circuit breaker | Claude: explicação dos padrões, proposta passo a passo da classe `CircuitBreaker`, do retry com jitter e da resposta 503; revisão e correção de erros no código escrito pelo grupo. |
 | Teste k6 de resiliência | Claude: script `circuit-breaker-test.js` e interpretação dos resultados. |
+| Saga | Claude: correção da resposta da reserva (201) e do pedido de compensação no Order, teste `saga-test.js` e dashboard `dashboard-saga.json`. |
 
 Todo o código foi executado e testado localmente pelo grupo.

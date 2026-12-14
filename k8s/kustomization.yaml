@@ -40,6 +40,7 @@ configMapGenerator:
 - behavior: merge
   files:
   - grafana/dashboard-order-payment.json
+  - grafana/dashboard-saga.json
   name: grafana-dashboards
   namespace: ticketmei
 images:

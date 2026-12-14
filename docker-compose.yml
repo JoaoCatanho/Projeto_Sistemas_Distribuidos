@@ -49,6 +49,7 @@ services:
       - ./grafana/provisioning:/etc/grafana/provisioning
       - ./grafana/dasboard1.json:/var/lib/grafana/dashboards/dasboard1.json
       - ./k8s/grafana/dashboard-order-payment.json:/var/lib/grafana/dashboards/dashboard-order-payment.json:ro
+      - ./k8s/grafana/dashboard-saga.json:/var/lib/grafana/dashboards/dashboard-saga.json:ro
     depends_on:
       - prometheus
     ports:

@@ -229,10 +229,11 @@ def create_order(req: OrderRequest):
     if reserva != "OK":
         if reserva == "INCERTO":
             compensar(order)  # o release é idempotente, por isso é seguro tentar
-        return abortar(order, inicio, "aborted",
-                       409 if reserva == "SEM_STOCK" else 503,
-                       "Sem bilhetes disponíveis" if reserva == "SEM_STOCK"
-                       else "Inventory indisponível")
+        if reserva == "SEM_STOCK":
+            return abortar(order, inicio, "aborted", 409, "Sem bilhetes disponíveis")
+        if reserva == "SEM_EVENTO":
+            return abortar(order, inicio, "aborted", 404, "Evento sem stock no Inventory")
+        return abortar(order, inicio, "aborted", 503, "Inventory indisponível")
 
     # Passo 2 da Saga: cobrar no Payment (com retry + circuit breaker)
     try:
@@ -295,7 +296,7 @@ def publish_order_created(order: Order):
         )
 
 def reservar_bilhetes(order: Order) -> str:
-    """Devolve "OK", "SEM_STOCK" ou "INCERTO" (erro/timeout)."""
+    """Devolve "OK", "SEM_STOCK", "SEM_EVENTO" ou "INCERTO" (erro/timeout)."""
     try:
         r = httpx.post(
             f"{INVENTORY_URL}/reserve",
@@ -305,10 +306,13 @@ def reservar_bilhetes(order: Order) -> str:
         )
     except httpx.RequestError:
         return "INCERTO"
-    if r.status_code == 200:
+    # 201 = reserva nova; 200 = a mesma reserva repetida (idempotente)
+    if r.status_code in (200, 201):
         return "OK"
     if r.status_code == 409:
         return "SEM_STOCK"
+    if r.status_code == 404:
+        return "SEM_EVENTO"  # o evento não tem stock definido no Inventory
     return "INCERTO"
 
 
@@ -318,11 +322,12 @@ def compensar(order: Order) -> bool:
         try:
             r = httpx.post(
                 f"{INVENTORY_URL}/release",
-                json={"order_id": order.id, "event_id": order.event_id,
-                      "quantity": order.tickets_quantity},
+                json={"order_id": order.id},  # o Inventory só aceita order_id
                 timeout=3.0,
             )
-            if r.status_code == 200:
+            # 200 = bilhetes devolvidos (ou já devolvidos antes);
+            # 404 = a reserva nunca chegou a existir, não há nada a devolver.
+            if r.status_code in (200, 404):
                 SAGA_COMPENSATIONS.labels(outcome="success").inc()
                 return True
         except httpx.RequestError:
