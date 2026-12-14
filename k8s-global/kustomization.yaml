@@ -324,3 +324,33 @@ patches:
       - op: add
         path: /spec/ports/0/name
         value: http
+
+  # ---------- 6. CPU dentro da quota ----------
+  # A grupo11-quota limita limits.cpu a 1500m no namespace. Sem "resources",
+  # cada contentor recebe por omissão limits.cpu=300m (LimitRange do cluster):
+  # 7 pods x 300m = 2100m, por isso o Catalog e o Redis ficavam por criar.
+  # Com 150m cada são 1050m, e sobra margem para trocar pods numa atualização.
+  # A memória continua com os valores por omissão do cluster.
+  - target:
+      kind: (Deployment|StatefulSet)
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/resources
+        value:
+          requests:
+            cpu: 50m
+          limits:
+            cpu: 150m
+  # O API Gateway e o Catalog usam RollingUpdate: com maxSurge 0 o pod antigo
+  # sai antes de entrar o novo, e a atualização nunca precisa de CPU extra.
+  - target:
+      kind: Deployment
+      name: (api-gateway|catalog)
+    patch: |-
+      - op: add
+        path: /spec/strategy
+        value:
+          type: RollingUpdate
+          rollingUpdate:
+            maxSurge: 0
+            maxUnavailable: 1
