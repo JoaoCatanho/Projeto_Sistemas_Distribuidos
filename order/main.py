@@ -305,7 +305,7 @@ def reservar_bilhetes(order: Order) -> str:
         )
     except httpx.RequestError:
         return "INCERTO"
-    if r.status_code == 200:
+    if r.status_code in (200, 201):
         return "OK"
     if r.status_code == 409:
         return "SEM_STOCK"
