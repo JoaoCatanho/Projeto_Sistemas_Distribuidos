@@ -487,6 +487,151 @@
       ],
       "title": "Memory Consumption",
       "type": "timeseries"
+    },
+    {
+      "id": 10,
+      "type": "row",
+      "title": "Rate limiter (POST /orders, 5 pedidos/s por IP)",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Rate limiter: compras aceites vs bloqueadas (429)",
+      "description": "Pedidos POST /orders por segundo. Os 429 vêm de gateway_rate_limited_total; os aceites são os restantes estados devolvidos pelo Gateway.",
+      "gridPos": {
+        "x": 0,
+        "y": 17,
+        "w": 16,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "a72340b1-d871-4028-bbf1-1795e3553e62"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "auto",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "a72340b1-d871-4028-bbf1-1795e3553e62"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "expr": "sum(rate(gateway_requests_total{method=\"POST\",endpoint=\"/orders\",http_status!=\"429\"}[1m]))",
+          "legendFormat": "aceites (não 429)",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "a72340b1-d871-4028-bbf1-1795e3553e62"
+          },
+          "refId": "B",
+          "editorMode": "code",
+          "expr": "sum(rate(gateway_rate_limited_total[1m]))",
+          "legendFormat": "bloqueados (429)",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "type": "stat",
+      "title": "Pedidos bloqueados (429) no período",
+      "description": "Total de pedidos rejeitados pelo rate limiter no intervalo de tempo escolhido.",
+      "gridPos": {
+        "x": 16,
+        "y": 17,
+        "w": 8,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "a72340b1-d871-4028-bbf1-1795e3553e62"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "0",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "a72340b1-d871-4028-bbf1-1795e3553e62"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "expr": "sum(increase(gateway_rate_limited_total[$__range]))",
+          "range": true
+        }
+      ]
     }
   ],
   "refresh": "5s",

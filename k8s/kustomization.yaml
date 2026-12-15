@@ -41,6 +41,7 @@ configMapGenerator:
   files:
   - grafana/dashboard-order-payment.json
   - grafana/dashboard-saga.json
+  - grafana/dashboard-rabbitmq.json
   name: grafana-dashboards
   namespace: ticketmei
 images:
