@@ -1,0 +1,88 @@
+# Carrega o stock inicial no Inventory do cluster global.
+#
+# O Inventory arranca vazio e a rota POST /inventory/stock não passa pelo
+# API Gateway, por isso o stock tem de ser criado dentro do cluster.
+# Este Job lê os eventos do Catalog (que serve o data/events.json) e, para
+# cada evento SEM stock, faz POST /inventory/stock com o total_tickets.
+#
+# Seguro de repetir: eventos que já têm stock não são tocados (assim um total
+# alterado à mão no Inventory não é reposto). Corre depois de cada sync do Argo CD
+# (hook PostSync) e o Job anterior é apagado antes de criar o novo.
+#
+# Ver o resultado: Argo CD -> pod "inventory-stock-..." -> Logs.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: inventory-stock
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 3
+  activeDeadlineSeconds: 300
+  template:
+    metadata:
+      labels:
+        app: inventory-stock
+    spec:
+      restartPolicy: OnFailure
+      securityContext:            # PSA restricted
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: carregar-stock
+          image: python:3.12-slim
+          env:
+            - name: CATALOG_URL
+              value: http://catalog:8001
+            - name: INVENTORY_URL
+              value: http://inventory:8005
+          resources:
+            requests:
+              cpu: 20m
+            limits:
+              cpu: 100m
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          command: [python, -u, -c]
+          args:
+            - |
+              import json, os, time, urllib.error, urllib.request
+              CAT, INV = os.environ["CATALOG_URL"], os.environ["INVENTORY_URL"]
+
+              def pedir(url, corpo=None):
+                  dados = json.dumps(corpo).encode() if corpo is not None else None
+                  req = urllib.request.Request(url, data=dados, method="POST" if dados else "GET",
+                                               headers={"Content-Type": "application/json"})
+                  with urllib.request.urlopen(req, timeout=10) as r:
+                      return r.status, json.load(r)
+
+              # Esperar que o Catalog e o Inventory estejam prontos (até ~2 min)
+              for tentativa in range(24):
+                  try:
+                      _, eventos = pedir(f"{CAT}/events")
+                      urllib.request.urlopen(f"{INV}/metrics", timeout=5).close()
+                      break
+                  except Exception as e:
+                      print(f"À espera do Catalog/Inventory ({e})")
+                      time.sleep(5)
+              else:
+                  raise SystemExit("Catalog ou Inventory indisponível")
+
+              print(f"{len(eventos)} eventos no Catalog")
+              for ev in eventos:
+                  try:
+                      _, s = pedir(f"{INV}/inventory/{ev['id']}")
+                      print(f"{ev['id']}: já tinha stock -> {s['available_tickets']}/{s['total_tickets']} livres (não mexido)")
+                  except urllib.error.HTTPError as e:
+                      if e.code != 404:
+                          raise
+                      _, s = pedir(f"{INV}/inventory/stock",
+                                   {"event_id": ev["id"], "total_tickets": ev["total_tickets"]})
+                      print(f"{ev['id']}: stock criado -> {s['available_tickets']}/{s['total_tickets']} livres")
+              print("Stock verificado.")

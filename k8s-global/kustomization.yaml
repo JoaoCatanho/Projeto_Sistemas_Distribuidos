@@ -19,6 +19,7 @@ resources:
   - ../k8s
   - monitoring.yaml      # ServiceMonitor + NetworkPolicies
   - ingress.yaml         # acesso de fora ao API Gateway
+  - stock-job.yaml       # carrega o stock inicial no Inventory (eventos sem stock)
   - storage.yaml         # PVC único partilhado (quota: 2 PVCs, 1536Mi)
 
 namespace: grupo11
