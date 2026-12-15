@@ -63,3 +63,20 @@ spec:
       ports:
         - protocol: TCP
           port: 8000
+---
+# Deixa os nossos pods abrirem ligações para fora: os outros serviços do
+# namespace (gateway -> catalog/order, order -> payment/inventory), o DNS do
+# cluster e o RabbitMQ do professor (rabbitmq-system).
+# Sem esta regra, o Gateway recebia "connection refused" imediato ao chamar
+# http://catalog:8001 (502), embora o Prometheus chegasse a todos os pods.
+# As NetworkPolicies somam-se: isto só permite mais tráfego, não remove nada.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress
+spec:
+  podSelector: {}
+  policyTypes:
+    - Egress
+  egress:
+    - {}
