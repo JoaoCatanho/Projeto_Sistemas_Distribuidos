@@ -50,7 +50,7 @@ images:
   newTag: c33136c66d3cc0973e0350cecd575cf229a92ac5
 - name: ticketmei-catalog
   newName: ghcr.io/joaocatanho/ticketmei-catalog
-  newTag: c33136c66d3cc0973e0350cecd575cf229a92ac5
+  newTag: 7dcafc01873491d15471d3991a1a7b0cb6fb07b6
 - name: ticketmei-inventory
   newName: ghcr.io/joaocatanho/ticketmei-inventory
   newTag: c33136c66d3cc0973e0350cecd575cf229a92ac5
