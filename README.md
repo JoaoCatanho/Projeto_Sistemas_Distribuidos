@@ -401,67 +401,88 @@ Script: `k6/load-test.js`. Faz `GET http://api-gateway:8000/events` com:
 
 ### Teste de resiliência (Parte II, Fase 1)
 
-Script: `k6/circuit-breaker-test.js`. Fala diretamente com `order:8002` (pelo Gateway, o rate limiter devolveria 429).
+Script: `k6/circuit-breaker-test.js`. Segue os quatro pontos do enunciado e usa só
+os endpoints existentes. Fala diretamente com `order:8002` (pelo Gateway, o rate
+limiter devolveria 429).
 
-| Tempo | Payment | Esperado |
-|---|---|---|
-| 0–1 min | normal | circuito CLOSED (0) |
-| 1–3 min | 80% de erros 500 | circuito abre (1) e testa (2) |
-| 3–5 min | normal | circuito volta a CLOSED (0) |
-
-Carga constante de **50 compras/s** (`constant-arrival-rate`).
-
-```powershell
-docker compose run --rm k6 run circuit-breaker-test.js
+```bash
+docker compose --profile testing run --rm k6 run circuit-breaker-test.js
 ```
 
-#### Resultados (Docker Desktop, um portátil)
+| O enunciado pede | Como o teste o faz |
+|---|---|
+| Carga constante de 50 pedidos/s em `POST /orders` | Cenário `compras`: `constant-arrival-rate` de 50/s durante 5 min. O `setup` garante bilhetes no Inventory para os 5 min |
+| Degradação a meio (80% de 500 ou 10 s de atraso) durante 2 min, depois restaurar | Cenário `avaria`: do minuto 1 ao 3. Por omissão 80% de erros; `-e DEGRADACAO=atraso` usa os 10 s de atraso |
+| Tempo de transição de FECHADO para ABERTO | Cenário `monitor`: lê `circuit_breaker_state` no `/metrics` do Order a cada 200 ms e regista cada mudança (`cb_tempo_ate_abrir_s`). No Grafana: painel "Histórico do circuito" |
+| A latência diminui quando o circuito abre; recuperação para SEMI-ABERTO e FECHADO | Latência por resposta (`cb_latencia_201_confirmada`, `_502_pagamento_falhou`, `_503_circuito_aberto`) e por fase (`cb_latencia_antes/durante/depois_degradacao`); `cb_tempo_ate_fechar_s` e estado final FECHADO |
+
+O estado SEMI-ABERTO dura só o pedido de teste (milissegundos), por isso nem o
+monitor nem o Prometheus o apanham no gauge. Mas no Order o circuito só passa de
+ABERTO para FECHADO através de SEMI-ABERTO (pedido de teste com sucesso): cada
+ABERTO → FECHADO observado é uma passagem por SEMI-ABERTO.
+
+#### Resultados (Docker Desktop, um portátil, 80% de erros)
 
 | | Valor |
 |---|---|
-| Compras enviadas | 14 238 (46,5/s; 764 não chegaram a ser enviadas por falta de VUs) |
-| 201 CONFIRMED | 7 896 |
-| 502 (retry esgotado) | 32 |
-| 503 (circuito aberto) | 6 304, todas com a mensagem do enunciado |
-| Latência mediana / p95 | 1,5 s / 7,2 s |
+| Compras enviadas | 16 483 (50/s, nenhuma ficou por enviar) |
+| 201 CONFIRMED | 8 981 |
+| 502 (retry esgotado) | 1 |
+| 503 (circuito aberto) | 6 019, todas com a mensagem do enunciado |
+| FECHADO → ABERTO | **0,2 s** depois da degradação |
+| Recuperação para FECHADO | **0,6 s** depois de restaurar o Payment, sem intervenção |
+| Latência p95: 503 vs 201 | 31 ms (falha rápida) vs 46 ms |
 
-#### Conclusões
-- O circuito abriu poucos segundos depois de o Payment avariar: só **32** compras esgotaram as 3 tentativas, e as restantes foram recusadas logo com **503**, sem sobrecarregar o Payment.
-- Quando o Payment recuperou, o circuito voltou a **CLOSED** sozinho, sem intervenção manual.
-- O `http_req_failed` de 44,5% corresponde quase todo aos 503 intencionais.
-- A latência elevada mostra que, a 50 compras/s, o **próprio Order é o gargalo**: cada compra faz duas chamadas HTTP e abre uma ligação nova ao RabbitMQ. Melhoria futura: reutilizar a ligação ao RabbitMQ e usar endpoints assíncronos.
+Transições observadas: aos 60 s abre; aos 120 s um pedido de teste passa e o
+circuito fecha, mas volta a abrir 0,2 s depois (o Payment continuava degradado);
+aos 180 s, com o Payment restaurado, fecha de vez. Entre essas mudanças, o
+circuito testa o Payment a cada 15 s (SEMI-ABERTO) e volta a abrir quando o teste
+falha.
+
+Com 80% de erros, o Payment responde depressa (500 imediato), por isso a
+diferença de latência é pequena. Com `-e DEGRADACAO=atraso` (10 s), cada compra
+com o circuito fechado espera pelo timeout de 2 s em cada tentativa, e a descida
+da latência quando o circuito abre fica muito mais visível.
 
 ### Teste da Saga (Parte II, Fase 2)
 
-Script: `k6/saga-test.js`. **1000 VUs** tentam comprar 1 bilhete cada, ao mesmo
-tempo, de um evento com **20 bilhetes** livres. O Payment fica com 30% de erros
-500 durante o teste, para haver compensações.
+Script: `k6/saga-test.js`. Segue os quatro pontos do enunciado e usa só os
+endpoints existentes (`POST /orders`, `GET /orders/{id}`, `POST /inventory/stock`,
+`GET /inventory/{event_id}`, `POST /payments/configure-faults` e `/metrics`).
 
 ```bash
 docker compose --profile testing run --rm k6 run saga-test.js
 ```
 
-- O `setup` deixa 20 bilhetes livres em `EVENT_ID` (por omissão `evt-104`):
-  soma 20 ao que já está reservado, por isso o teste pode ser repetido.
-- O `teardown` repõe o Payment e confirma no Inventory que não foram vendidos
-  mais de 20 bilhetes. Os limites (`thresholds`) falham o teste se houver mais
-  de 20 compras confirmadas.
-- Variáveis: `EVENT_ID`, `VUS`, `PAYMENT_ERROR_RATE`, `ORDER_URL`,
-  `INVENTORY_URL`, `FAULTS_URL` (ex.: `-e PAYMENT_ERROR_RATE=0.5`).
+| O enunciado pede | Como o teste o faz |
+|---|---|
+| Evento com apenas 20 bilhetes | O `setup` deixa exatamente 20 livres em `evt-104` (soma 20 ao que já está reservado, por isso o teste pode ser repetido) |
+| 1000 VUs ao mesmo tempo | 1000 VUs, 1 compra cada, a arrancar juntos |
+| Exatamente 20 concluídas e 980 falhadas | Thresholds `count==20` (201) e `count==980` (409, 502 ou 503). O Payment fica com 30% de falhas para haver compensações |
+| Consistência entre Inventory, Payment e Order | Cada compra com 201 é lida com `GET /orders/{id}` e tem de estar `CONFIRMED`. No `teardown`, compara o que cada serviço registou durante o teste (diferença das métricas `/metrics` e stock): Sagas concluídas = bilhetes vendidos = reservas − libertações = pagamentos com sucesso = 20, e cada compensação libertou um bilhete |
+| Latência das Sagas com sucesso vs compensadas | Métricas `saga_latencia_sucesso`, `saga_latencia_compensada` e `saga_latencia_abortada` no resumo do k6 |
+
+Com retry ×3, quase todos os pagamentos acabam por passar e a rajada gera poucas
+Sagas compensadas. Para haver sempre amostras para comparar, a seguir à rajada o
+cenário `compensacoes` faz 10 compras em `evt-103` com o Payment sempre a falhar
+(não entram nas contas dos 20/980). O circuit breaker abre nessa fase, por isso o
+`teardown` espera 16 s e confirma que volta a fechar.
+
+As 980 falhadas terminam sem efeitos, por dois caminhos:
+- **409**: o stock já tinha acabado; a Saga aborta no 1.º passo e não há nada a compensar;
+- **502/503**: o bilhete foi reservado mas o pagamento falhou; a compensação
+  `POST /inventory/release` devolve-o ao stock e outro comprador fica com ele.
 
 #### Resultados (Docker Desktop, um portátil)
 
 | | Valor |
 |---|---|
-| Compras | 1000 em ~6 s, Payment com 30% de erros |
 | 201 CONFIRMED | **20** (exatamente os bilhetes que havia) |
-| 409 sem bilhetes | 973 (a Saga aborta no 1.º passo, nada a compensar) |
-| 502/503 com compensação | 7 (o pagamento falhou; o bilhete voltou ao Inventory e foi vendido a outro comprador) |
-| Bilhetes livres no fim | 0, nunca abaixo de 0 |
-
-Não subas muito a taxa de erros: com 50% ou mais, o circuit breaker abre logo
-nas primeiras compras e, nos 15 s em que fica aberto, todas as compras são
-compensadas. O teste continua sem overbooking, mas vende 0 bilhetes.
+| Falhadas | **980**: 978 com 409 (sem stock) e 2 compensadas (502/503) |
+| Consistência | Order: 20 Sagas concluídas; Inventory: 20 vendidos, 32 reservas − 12 libertações = 20; Payment: 20 pagamentos com sucesso; 0 compensações falhadas |
+| Latência sucesso (média / p95) | 421 ms / 793 ms |
+| Latência compensada (média / p95) | 199 ms / 677 ms (12 Sagas; as que apanham o circuito aberto falham logo) |
+| Latência abortada, 409 (média / p95) | 2,73 s / 4,87 s (ficam em fila no Order durante a rajada) |
 
 ---
 
