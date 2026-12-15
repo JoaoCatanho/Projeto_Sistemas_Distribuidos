@@ -56,7 +56,7 @@ images:
   newTag: c33136c66d3cc0973e0350cecd575cf229a92ac5
 - name: ticketmei-notification
   newName: ghcr.io/joaocatanho/ticketmei-notification
-  newTag: 4981febe14ab30b84ba4a03bb93064a572312c0d
+  newTag: 02d6d19b1c1a0cc37aa7402db60ddd353bc8f079
 - name: ticketmei-order
   newName: ghcr.io/joaocatanho/ticketmei-order
   newTag: 4981febe14ab30b84ba4a03bb93064a572312c0d
