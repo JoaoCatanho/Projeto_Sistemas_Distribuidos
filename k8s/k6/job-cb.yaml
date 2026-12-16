@@ -1,0 +1,32 @@
+# Teste k6 do circuit breaker (Fase 1): 50 compras/s, Payment com 80% de erros do minuto 1 ao 3.
+# Correr: kubectl apply -f k8s/k6/job-cb.yaml   (antes: kubectl apply -f k8s/k6/configmap.yaml)
+# Logs:   kubectl -n ticketmei logs -f job/k6-cb
+# Fora do Kustomize: o Argo CD (local e global) não aplica esta pasta.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: k6-cb
+  namespace: ticketmei
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 600
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels:
+        app: k6
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      containers:
+        - name: k6
+          image: grafana/k6:0.49.0
+          args: [run, /scripts/circuit-breaker-test.js]
+          volumeMounts:
+            - name: scripts
+              mountPath: /scripts
+              readOnly: true
+      volumes:
+        - name: scripts
+          configMap:
+            name: k6-scripts
